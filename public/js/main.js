@@ -405,6 +405,11 @@
     const filters = document.querySelectorAll('.gallery-filter');
     const projects = document.querySelectorAll('.gallery-project, #materiais .material-card');
     const heroSearch = document.getElementById('hero-project-search');
+    const heroSearchInputs = heroSearch ? {
+      service: heroSearch.querySelector('input[name="service"]'),
+      project: heroSearch.querySelector('input[name="project"]'),
+      status: heroSearch.querySelector('input[name="status"]')
+    } : null;
     const lightbox = document.getElementById('modal-gallery-lightbox');
     const lightboxImage = document.getElementById('gallery-lightbox-image');
     const lightboxTitle = document.getElementById('gallery-lightbox-title');
@@ -566,10 +571,10 @@
           item.classList.toggle('active', selected);
           item.setAttribute('aria-pressed', String(selected));
         });
-        if (heroSearch) {
-          heroSearch.elements.service.value = category;
-          heroSearch.elements.project.value = '';
-          heroSearch.elements.status.value = '';
+        if (heroSearchInputs?.service && heroSearchInputs.project && heroSearchInputs.status) {
+          heroSearchInputs.service.value = category;
+          heroSearchInputs.project.value = '';
+          heroSearchInputs.status.value = '';
           heroSearch.querySelectorAll('input[type="hidden"]').forEach((control) => {
             control.dispatchEvent(new Event('change', { bubbles: true }));
           });
@@ -578,24 +583,26 @@
       });
     });
 
-    if (heroSearch) heroSearch.elements.service.value = searchCriteria.category;
+    if (heroSearchInputs?.service) heroSearchInputs.service.value = searchCriteria.category;
     applyGalleryVisibility();
 
-    heroSearch?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      searchCriteria = {
-        category: heroSearch.elements.service.value,
-        project: heroSearch.elements.project.value,
-        status: heroSearch.elements.status.value
-      };
-      filters.forEach((filter) => {
-        const selected = Boolean(searchCriteria.category) && filter.dataset.galleryFilter === searchCriteria.category;
-        filter.classList.toggle('active', selected);
-        filter.setAttribute('aria-pressed', String(selected));
+    if (heroSearch && heroSearchInputs?.service && heroSearchInputs.project && heroSearchInputs.status) {
+      heroSearch.addEventListener('submit', (event) => {
+        event.preventDefault();
+        searchCriteria = {
+          category: heroSearchInputs.service.value,
+          project: heroSearchInputs.project.value,
+          status: heroSearchInputs.status.value
+        };
+        filters.forEach((filter) => {
+          const selected = Boolean(searchCriteria.category) && filter.dataset.galleryFilter === searchCriteria.category;
+          filter.classList.toggle('active', selected);
+          filter.setAttribute('aria-pressed', String(selected));
+        });
+        applyGalleryVisibility();
+        document.getElementById('visualizador')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
-      applyGalleryVisibility();
-      document.getElementById('visualizador')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    }
 
     projects.forEach((project) => {
       project.tabIndex = 0;
