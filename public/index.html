@@ -13,11 +13,11 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/freshman.css" />
-  <link rel="stylesheet" href="/css/nexus-updates.css" />
+  <link rel="stylesheet" href="/css/nexus-updates.css?v=hero-buttons-1" />
 
   <script src="/js/three-scenes.js" defer></script>
   <script src="/js/animations.js" defer></script>
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=hero-buttons-1" defer></script>
 </head>
 
 <body>
@@ -53,38 +53,12 @@
         <div class="hero-main-copy">
           <p class="hero-main-kicker">NEXUS DIC <span>·</span> LUBANGO, ANGOLA</p>
           <h1 class="hero-main-title">Arquitectura com propósito,<br><span>espaços para viver.</span></h1>
-          <p class="hero-description-text">Criamos espaços que aproximam a sua visão da vida real — da primeira ideia à obra.</p>
+          <p class="hero-description-text">Criamos espaços que aproximam a sua visão da vida real — da primeira ideia à
+            obra.</p>
         </div>
-        <div class="hero-main-signature"><span>DESIGN · ARQUITECTURA · CONSTRUÇÃO</span><span>01 / 04</span></div>
+
         <form id="hero-project-search" class="hero-project-search" aria-label="Explorar projectos Nexus">
-          <label class="hero-search-field" for="hero-search-service">
-            <span>Serviço</span>
-            <select id="hero-search-service" name="service">
-              <option value="">Todos os serviços</option>
-              <option value="construcao">Construção civil</option>
-              <option value="interiores">Design de interiores</option>
-              <option value="lighting">Lighting design</option>
-              <option value="3d">Modelagem 3D</option>
-            </select>
-          </label>
-          <label class="hero-search-field" for="hero-search-project">
-            <span>Projecto</span>
-            <select id="hero-search-project" name="project">
-              <option value="">Todos os projectos</option>
-              <option value="quilemba">Residência Quilemba</option>
-              <option value="villa-jardim">Villa Jardim &amp; Piscina</option>
-              <option value="casa-horizonte">Casa Horizonte</option>
-              <option value="apartamento-essencial">Apartamento Essencial</option>
-            </select>
-          </label>
-          <label class="hero-search-field" for="hero-search-status">
-            <span>Estado</span>
-            <select id="hero-search-status" name="status">
-              <option value="">Todos os estados</option>
-              <option value="entregue">Entregue</option>
-              <option value="em curso">Em curso</option>
-            </select>
-          </label>
+        
           <button class="hero-search-submit" type="submit" aria-label="Pesquisar projectos">
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
           </button>
@@ -342,10 +316,13 @@
           <div class="construction-easy-copy">
             <p class="construction-easy-kicker">NEXUS DIC <span>·</span> PROJECTOS COM IDENTIDADE</p>
             <h3>Espaços com<br><em>identidade.</em></h3>
-            <p>Da primeira ideia à construção, damos forma a projectos pensados para crescer consigo e com a sua família.</p>
+            <p>Da primeira ideia à construção, damos forma a projectos pensados para crescer consigo e com a sua
+              família.</p>
             <div class="construction-easy-actions">
-              <a href="#visualizador" class="construction-easy-primary">Explorar projectos <span aria-hidden="true">→</span></a>
-              <a href="#modelagem-faseada" class="construction-easy-secondary">Ver ampliação por fases <span aria-hidden="true">↗</span></a>
+              <a href="#visualizador" class="construction-easy-primary">Explorar projectos <span
+                  aria-hidden="true">→</span></a>
+              <a href="#modelagem-faseada" class="construction-easy-secondary">Ver ampliação por fases <span
+                  aria-hidden="true">↗</span></a>
             </div>
             <div class="construction-easy-note"><span></span> DO CONCEITO À OBRA</div>
           </div>
@@ -360,16 +337,22 @@
               </div>
               <div class="construction-easy-counter" id="construction-showcase-counter">01 <i>/</i> 03</div>
             </div>
-            <div class="construction-easy-stamp"><span>CONSTRUÇÃO FÁCIL</span><strong>PROJECTO<br>POR FASES</strong><i>NEXUS DIC · ANGOLA</i></div>
+            <div class="construction-easy-stamp"><span>CONSTRUÇÃO FÁCIL</span><strong>PROJECTO<br>POR
+                FASES</strong><i>NEXUS DIC · ANGOLA</i></div>
           </div>
           <div class="construction-easy-controls" aria-label="Navegação dos projectos em destaque">
-            <button type="button" class="construction-easy-arrow" data-construction-direction="previous" aria-label="Projecto anterior">←</button>
+            <button type="button" class="construction-easy-arrow" data-construction-direction="previous"
+              aria-label="Projecto anterior">←</button>
             <div class="construction-easy-dots" role="group" aria-label="Escolher projecto em destaque">
-              <button type="button" class="construction-easy-dot is-active" data-construction-slide="0" aria-label="Mostrar Casa Horizonte" aria-pressed="true"></button>
-              <button type="button" class="construction-easy-dot" data-construction-slide="1" aria-label="Mostrar Residência Quilemba" aria-pressed="false"></button>
-              <button type="button" class="construction-easy-dot" data-construction-slide="2" aria-label="Mostrar Villa Jardim e Piscina" aria-pressed="false"></button>
+              <button type="button" class="construction-easy-dot is-active" data-construction-slide="0"
+                aria-label="Mostrar Casa Horizonte" aria-pressed="true"></button>
+              <button type="button" class="construction-easy-dot" data-construction-slide="1"
+                aria-label="Mostrar Residência Quilemba" aria-pressed="false"></button>
+              <button type="button" class="construction-easy-dot" data-construction-slide="2"
+                aria-label="Mostrar Villa Jardim e Piscina" aria-pressed="false"></button>
             </div>
-            <button type="button" class="construction-easy-arrow" data-construction-direction="next" aria-label="Próximo projecto">→</button>
+            <button type="button" class="construction-easy-arrow" data-construction-direction="next"
+              aria-label="Próximo projecto">→</button>
           </div>
         </div>
 
@@ -396,14 +379,14 @@
         </div>
 
         <div class="gallery-filters" aria-label="Categorias da galeria">
-          <button type="button" class="gallery-filter" data-gallery-filter="construcao">Construção Civil</button>
+          <button type="button" class="gallery-filter active" data-gallery-filter="construcao"
+            aria-pressed="true">Construção Civil</button>
           <button type="button" class="gallery-filter" data-gallery-filter="lighting">Lighting Design</button>
-          <button type="button" class="gallery-filter" data-gallery-filter="requalificacao">Requalificação</button>
           <button type="button" class="gallery-filter" data-gallery-filter="3d">Fotorrealismo 3D &amp; V-Ray</button>
         </div>
 
         <div class="portfolio-gallery-grid">
-          <article class="gallery-project" data-project-key="quilemba" data-gallery-category="construcao 3d">
+          <article class="gallery-project" data-project-key="quilemba" data-gallery-category="construcao">
             <img src="/assets/images/projeto1/1.jpeg" alt="Projeto de construção civil com fachada contemporânea"
               loading="lazy" />
             <div class="gallery-project-overlay"><span>Construção Civil</span></div>
@@ -413,16 +396,13 @@
               loading="lazy" />
             <div class="gallery-project-overlay"><span>Design de Interiores</span></div>
           </article>
-          <article class="gallery-project" data-project-key="quilemba" data-gallery-category="lighting interiores">
-            <img src="/assets/images/projeto1/14.jpeg" alt="Área exterior iluminada ao anoitecer" loading="lazy" />
-            <div class="gallery-project-overlay"><span>Lighting Design</span></div>
-          </article>
+
           <article class="gallery-project" data-project-key="casa-horizonte" data-gallery-category="3d">
             <img src="/assets/images/hero_orthogonal_villa.jpg" alt="Visualização arquitetónica fotorrealista em 3D"
               loading="lazy" />
             <div class="gallery-project-overlay"><span>Fotorrealismo 3D &amp; V-Ray</span></div>
           </article>
-          <article class="gallery-project" data-project-key="quilemba" data-gallery-category="construcao 3d">
+          <article class="gallery-project" data-project-key="quilemba" data-gallery-category="construcao">
             <img src="/assets/images/projeto1/8.jpeg" alt="Volumes arquitetónicos de residência contemporânea"
               loading="lazy" />
             <div class="gallery-project-overlay"><span>Construção Civil</span></div>
@@ -457,7 +437,7 @@
             <img src="/assets/images/i4.jpg" alt="Composição de interiores contemporânea" loading="lazy" />
             <div class="gallery-project-overlay"><span>Design de Interiores</span></div>
           </article>
-          <article class="gallery-project" data-project-key="quilemba" data-gallery-category="3d">
+          <article class="gallery-project" data-project-key="quilemba1" data-gallery-category="3d">
             <img src="/assets/images/projeto1/5.jpeg" alt="Renderização fotorrealista de residência" loading="lazy" />
             <div class="gallery-project-overlay"><span>Fotorrealismo 3D &amp; V-Ray</span></div>
           </article>
@@ -469,7 +449,7 @@
             <img src="/assets/images/projeto1/15.jpeg" alt="Visualização exterior em 3D" loading="lazy" />
             <div class="gallery-project-overlay"><span>Fotorrealismo 3D &amp; V-Ray</span></div>
           </article>
-         
+
         </div>
 
         <div class="viewer-light-card" aria-hidden="true">

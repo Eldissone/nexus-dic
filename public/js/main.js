@@ -478,7 +478,7 @@
     let activeProject = null;
     let activeImage = 0;
     let imageTransitionTimer = null;
-    let searchCriteria = { category: '', project: '', status: '' };
+    let searchCriteria = { category: 'construcao', project: '', status: '' };
 
     if (!lightbox || !lightboxImage || !lightboxTitle) return;
 
@@ -554,7 +554,9 @@
     }
 
     filters.forEach((filter) => {
-      filter.setAttribute('aria-pressed', 'false');
+      const selected = filter.dataset.galleryFilter === searchCriteria.category;
+      filter.classList.toggle('active', selected);
+      filter.setAttribute('aria-pressed', String(selected));
       filter.addEventListener('click', () => {
         const clearFilter = filter.classList.contains('active');
         const category = clearFilter ? '' : filter.dataset.galleryFilter;
@@ -568,10 +570,16 @@
           heroSearch.elements.service.value = category;
           heroSearch.elements.project.value = '';
           heroSearch.elements.status.value = '';
+          heroSearch.querySelectorAll('input[type="hidden"]').forEach((control) => {
+            control.dispatchEvent(new Event('change', { bubbles: true }));
+          });
         }
         applyGalleryVisibility();
       });
     });
+
+    if (heroSearch) heroSearch.elements.service.value = searchCriteria.category;
+    applyGalleryVisibility();
 
     heroSearch?.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -683,6 +691,62 @@
     }
   }
 
+  function initHeroSearchButtons() {
+    const dropdowns = Array.from(document.querySelectorAll('.hero-search-dropdown'));
+    if (!dropdowns.length) return;
+
+    const closeDropdown = (dropdown, returnFocus = false) => {
+      const trigger = dropdown.querySelector('.hero-search-select');
+      const menu = dropdown.querySelector('.hero-search-menu');
+      if (!trigger || !menu || menu.hidden) return;
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) trigger.focus();
+    };
+
+    dropdowns.forEach((dropdown) => {
+      const trigger = dropdown.querySelector('.hero-search-select');
+      const input = dropdown.querySelector('input[type="hidden"]');
+      const valueLabel = dropdown.querySelector('.hero-search-value');
+      const menu = dropdown.querySelector('.hero-search-menu');
+      const options = Array.from(dropdown.querySelectorAll('.hero-search-option'));
+      if (!trigger || !input || !valueLabel || !menu) return;
+
+      const syncSelectedOption = () => {
+        const selected = options.find((option) => option.dataset.value === input.value) || options[0];
+        if (selected) valueLabel.textContent = selected.textContent.trim();
+        options.forEach((option) => option.setAttribute('aria-selected', String(option === selected)));
+      };
+
+      input.addEventListener('change', syncSelectedOption);
+      syncSelectedOption();
+
+      trigger.addEventListener('click', () => {
+        const shouldOpen = menu.hidden;
+        dropdowns.forEach((item) => closeDropdown(item));
+        menu.hidden = !shouldOpen;
+        trigger.setAttribute('aria-expanded', String(shouldOpen));
+      });
+
+      options.forEach((option) => option.addEventListener('click', () => {
+        input.value = option.dataset.value || '';
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        closeDropdown(dropdown, true);
+      }));
+    });
+
+    document.addEventListener('click', (event) => {
+      dropdowns.forEach((dropdown) => {
+        if (!dropdown.contains(event.target)) closeDropdown(dropdown);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      dropdowns.forEach((dropdown) => closeDropdown(dropdown, true));
+    });
+  }
+
     function initConstructionShowcaseCarousel() {
       const image = document.getElementById('construction-showcase-image');
       const name = document.getElementById('construction-showcase-name');
@@ -764,6 +828,7 @@
       initFaqAccordion();
       initCadernoPdfModal();
       initAppointmentModal();
+      initHeroSearchButtons();
       initPortfolioGallery();
       initModalsClose();
       initTelemetryClockAndCursor();
