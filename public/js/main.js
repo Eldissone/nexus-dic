@@ -11,6 +11,13 @@
     if (!stage || !beforeWrap || !handle) return;
 
     let isDragging = false;
+    const beforeImage = beforeWrap.querySelector('.stage-image');
+
+    function syncBeforeImageWidth() {
+      if (beforeImage) beforeImage.style.width = `${stage.clientWidth}px`;
+    }
+    syncBeforeImageWidth();
+    window.addEventListener('resize', syncBeforeImageWidth, { passive: true });
 
     function setSplitPosition(clientX) {
       const rect = stage.getBoundingClientRect();
@@ -22,6 +29,8 @@
 
       beforeWrap.style.width = `${percentage}%`;
       handle.style.left = `${percentage}%`;
+      stage.classList.add('is-manual');
+      stage.setAttribute('aria-valuenow', String(Math.round(percentage)));
 
       if (readout) {
         readout.textContent = `${Math.round(percentage)}% / ${Math.round(100 - percentage)}%`;
@@ -59,6 +68,31 @@
     window.addEventListener('touchend', () => {
       isDragging = false;
     });
+
+    stage.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const current = parseFloat(handle.style.left || '50');
+      const next = Math.max(2, Math.min(98, current + (event.key === 'ArrowRight' ? 5 : -5)));
+      const rect = stage.getBoundingClientRect();
+      setSplitPosition(rect.left + rect.width * next / 100);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        stage.classList.add('is-revealed');
+        beforeWrap.style.width = '50%';
+        handle.style.left = '50%';
+        stage.setAttribute('aria-valuenow', '50');
+        observer.disconnect();
+      }, { threshold: 0.3 });
+      revealObserver.observe(stage);
+    } else {
+      stage.classList.add('is-revealed');
+      beforeWrap.style.width = '50%';
+      handle.style.left = '50%';
+    }
   }
 
   /* ==========================================================================
@@ -200,113 +234,6 @@
   /* ==========================================================================
      3. CADERNO DE MATERIAIS — FILTER & DETAIL MODAL
      ========================================================================== */
-
-  const materialsData = {
-    'latao': {
-      title: 'Residência Quilemba',
-      code: 'PRJ-01',
-      category: 'Arquitetura residencial',
-      img: '/assets/images/projeto1/1.jpeg',
-      specs: [
-        { label: 'Revestimento', value: 'Pedra natural escura em planos verticais de destaque' },
-        { label: 'Perfis', value: 'Elementos metálicos em grafite com acabamento mate' },
-        { label: 'Iluminação', value: 'Linhas embutidas que valorizam a textura da fachada' }
-      ]
-    },
-    'carvalho': {
-      title: 'Villa Jardim & Piscina',
-      code: 'PRJ-02',
-      category: 'Área exterior',
-      img: '/assets/images/projeto1/4.jpeg',
-      specs: [
-        { label: 'Pavimento', value: 'Deck em madeira tratada para uso exterior' },
-        { label: 'Complementos', value: 'Pedra escura e vegetação integrada ao espaço de lazer' },
-        { label: 'Aplicação', value: 'Zona de piscina, descanso e circulação exterior' }
-      ]
-    },
-    'aco': {
-      title: 'Casa Horizonte',
-      code: 'PRJ-03',
-      category: 'Arquitetura residencial',
-      img: '/assets/images/projeto1/8.jpeg',
-      specs: [
-        { label: 'Volumes', value: 'Revestimentos minerais claros e planos em grafite' },
-        { label: 'Vãos', value: 'Caixilharia escura com grandes superfícies de vidro' },
-        { label: 'Aplicação', value: 'Fachadas que maximizam a luz natural e a privacidade' }
-      ]
-    },
-    'caixilharia': {
-      title: 'Apartamento Essencial',
-      code: 'PRJ-04',
-      category: 'Interiores',
-      img: '/assets/images/projeto1/12.jpeg',
-      specs: [
-        { label: 'Tons', value: 'Areia, bege e cinza quente para uma atmosfera serena' },
-        { label: 'Elementos', value: 'Madeira natural, estofos suaves e superfícies minerais' },
-        { label: 'Iluminação', value: 'Luz indireta integrada para conforto visual noturno' }
-      ]
-    }
-  };
-
-  function initMaterialsSection() {
-    const filterBtns = document.querySelectorAll('.mat-filter-btn');
-    const cards = document.querySelectorAll('.material-card');
-    const modal = document.getElementById('modal-material-detail');
-
-    if (!cards.length) return;
-
-    // Filter Buttons
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-
-        cards.forEach((card) => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-              card.classList.remove('is-filtered-out');
-          } else {
-              card.classList.add('is-filtered-out');
-          }
-        });
-      });
-    });
-
-    // Open Material Detail Modal
-    cards.forEach((card) => {
-      card.addEventListener('click', () => {
-        const matKey = card.getAttribute('data-material-key');
-        const data = materialsData[matKey];
-
-        if (data && modal) {
-          const imgElem = modal.querySelector('.modal-mat-img');
-          const titleElem = modal.querySelector('.modal-mat-title');
-          const codeElem = modal.querySelector('.modal-mat-code');
-          const specsWrap = modal.querySelector('.modal-mat-specs-list');
-
-          if (imgElem) imgElem.src = data.img;
-          if (titleElem) titleElem.textContent = data.title;
-          if (codeElem) codeElem.textContent = `${data.code} // ${data.category}`;
-
-          if (specsWrap) {
-            specsWrap.innerHTML = data.specs
-              .map(
-                (s) => `
-                <div class="material-spec-row">
-                  <span class="material-spec-label">${s.label}:</span>
-                  <span class="material-spec-value">${s.value}</span>
-                </div>
-              `
-              )
-              .join('');
-          }
-
-          modal.classList.add('active');
-        }
-      });
-    });
-  }
 
   /* ==========================================================================
      4. BIM TABLE SEARCH & FILTER
@@ -476,45 +403,156 @@
 
   function initPortfolioGallery() {
     const filters = document.querySelectorAll('.gallery-filter');
-    const projects = document.querySelectorAll('.gallery-project');
+    const projects = document.querySelectorAll('.gallery-project, #materiais .material-card');
     const lightbox = document.getElementById('modal-gallery-lightbox');
     const lightboxImage = document.getElementById('gallery-lightbox-image');
     const lightboxTitle = document.getElementById('gallery-lightbox-title');
+    const lightboxCaption = document.getElementById('gallery-lightbox-caption');
+    const projectCategory = document.getElementById('project-view-category');
+    const projectDescription = document.getElementById('project-view-description');
+    const projectClient = document.getElementById('project-view-client');
+    const projectStatus = document.getElementById('project-view-status');
+    const projectLocation = document.getElementById('project-view-location');
+    const projectCount = document.getElementById('project-view-count');
+    const thumbnails = document.getElementById('project-gallery-thumbnails');
     const prevButton = document.querySelector('.gallery-lightbox-prev');
     const nextButton = document.querySelector('.gallery-lightbox-next');
-    let activeProject = 0;
+    const projectData = {
+      quilemba: {
+        title: 'Residência Quilemba',
+        category: 'Arquitectura · Interiores · Iluminação',
+        client: 'Particular',
+        status: 'Entregue',
+        location: 'Lubango, Huíla',
+        description: 'Residência contemporânea com áreas interiores e exteriores integradas, materiais naturais e iluminação pensada para diferentes momentos do dia.',
+        images: Array.from({ length: 15 }, (_, index) => ({
+          src: `/assets/images/projeto1/${index + 1}.jpeg`,
+          alt: `Residência Quilemba — perspectiva ${String(index + 1).padStart(2, '0')}`
+        }))
+      },
+      'villa-jardim': {
+        title: 'Villa Jardim & Piscina',
+        category: 'Arquitectura · Paisagismo',
+        client: 'Particular',
+        status: 'Em curso',
+        location: 'Lubango, Huíla',
+        description: 'Estudo residencial que reúne jardim, luz natural e espaços de convívio numa implantação aberta.',
+        images: [
+          { src: '/assets/images/i1.jpg', alt: 'Villa Jardim & Piscina — vista exterior ao entardecer' },
+          { src: '/assets/images/i4.jpg', alt: 'Villa Jardim & Piscina — fachada e pátio' },
+          { src: '/assets/images/projeto1/4.jpeg', alt: 'Villa Jardim & Piscina — pátio interior' },
+          { src: '/assets/images/projeto1/14.jpeg', alt: 'Villa Jardim & Piscina — piscina e deck' }
+        ]
+      },
+      'casa-horizonte': {
+        title: 'Casa Horizonte',
+        category: 'Arquitectura · Modelagem 3D',
+        client: 'Particular',
+        status: 'Entregue',
+        location: 'Lubango, Huíla',
+        description: 'Proposta residencial de linhas horizontais, vãos amplos e espaços organizados em torno da luz.',
+        images: [
+          { src: '/assets/images/hero_orthogonal_villa.jpg', alt: 'Casa Horizonte — visualização arquitectónica' },
+          { src: '/assets/images/projeto1/8.jpeg', alt: 'Casa Horizonte — fachada contemporânea' },
+          { src: '/assets/images/projeto1/6.jpeg', alt: 'Casa Horizonte — entrada e volumes' },
+          { src: '/assets/images/projeto1/2.jpeg', alt: 'Casa Horizonte — vista de conjunto' }
+        ]
+      },
+      'apartamento-essencial': {
+        title: 'Apartamento Essencial',
+        category: 'Interiores · Requalificação',
+        client: 'Particular',
+        status: 'Em curso',
+        location: 'Lubango, Huíla',
+        description: 'Requalificação de interiores com materiais de tons naturais, melhor aproveitamento da luz e uma circulação mais simples.',
+        images: [
+          { src: '/assets/images/i2.jpg', alt: 'Apartamento Essencial — sala de estar' },
+          { src: '/assets/images/i5.jpg', alt: 'Apartamento Essencial — ambiente de leitura' },
+          { src: '/assets/images/i7.jpg', alt: 'Apartamento Essencial — espaço antes e proposta' },
+          { src: '/assets/images/projeto1/12.jpeg', alt: 'Apartamento Essencial — área social' },
+          { src: '/assets/images/projeto1/15.jpeg', alt: 'Apartamento Essencial — cozinha integrada' }
+        ]
+      }
+    };
+    let activeProject = null;
+    let activeImage = 0;
+    let imageTransitionTimer = null;
 
-    function visibleProjects() {
-      return [...projects].filter((project) => !project.classList.contains('is-filtered-out'));
+    if (!lightbox || !lightboxImage || !lightboxTitle) return;
+
+    function updateProjectImage() {
+      const project = projectData[activeProject];
+      if (!project) return;
+      const image = project.images[activeImage];
+      window.clearTimeout(imageTransitionTimer);
+      lightboxImage.classList.add('is-changing');
+      imageTransitionTimer = window.setTimeout(() => {
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        if (lightboxCaption) lightboxCaption.textContent = image.alt;
+        if (projectCount) projectCount.textContent = `${String(activeImage + 1).padStart(2, '0')} / ${String(project.images.length).padStart(2, '0')}`;
+        if (thumbnails) {
+          thumbnails.querySelectorAll('button').forEach((button, index) => {
+            const selected = index === activeImage;
+            button.classList.toggle('active', selected);
+            button.setAttribute('aria-pressed', String(selected));
+          });
+        }
+        window.requestAnimationFrame(() => lightboxImage.classList.remove('is-changing'));
+      }, 120);
     }
 
-    function showProject(project) {
-      const image = project.querySelector('img');
-      const label = project.querySelector('.gallery-project-overlay span');
-      if (!image || !lightbox || !lightboxImage || !lightboxTitle) return;
+    function showProject(projectCard) {
+      const key = projectCard.dataset.projectKey;
+      const project = projectData[key];
+      const source = projectCard.querySelector('img')?.getAttribute('src');
+      if (!project) return;
 
-      const items = visibleProjects();
-      activeProject = items.indexOf(project);
-      lightboxImage.src = image.currentSrc || image.src;
-      lightboxImage.alt = image.alt;
-      lightboxTitle.textContent = label?.textContent || image.alt;
+      activeProject = key;
+      activeImage = Math.max(0, project.images.findIndex((image) => image.src === source));
+      lightboxTitle.textContent = project.title;
+      if (projectCategory) projectCategory.textContent = project.category;
+      if (projectDescription) projectDescription.textContent = project.description;
+      if (projectClient) projectClient.textContent = project.client;
+      if (projectStatus) projectStatus.textContent = project.status;
+      if (projectLocation) projectLocation.textContent = project.location;
+      if (thumbnails) {
+        thumbnails.innerHTML = project.images.map((image, index) => `
+          <button type="button" class="project-gallery-thumb${index === activeImage ? ' active' : ''}" aria-label="Ver imagem ${index + 1}: ${image.alt}" aria-pressed="${index === activeImage}">
+            <img src="${image.src}" alt="" loading="lazy" />
+          </button>
+        `).join('');
+        thumbnails.querySelectorAll('button').forEach((button, index) => {
+          button.addEventListener('click', () => {
+            activeImage = index;
+            updateProjectImage();
+          });
+        });
+      }
+      updateProjectImage();
       lightbox.classList.add('active');
     }
 
-    function showRelativeProject(step) {
-      const items = visibleProjects();
-      if (!items.length) return;
-      activeProject = (activeProject + step + items.length) % items.length;
-      showProject(items[activeProject]);
+    function showRelativeImage(step) {
+      const project = projectData[activeProject];
+      if (!project?.images.length) return;
+      activeImage = (activeImage + step + project.images.length) % project.images.length;
+      updateProjectImage();
     }
 
     filters.forEach((filter) => {
+      filter.setAttribute('aria-pressed', 'false');
       filter.addEventListener('click', () => {
-        const category = filter.dataset.galleryFilter;
-        filters.forEach((item) => item.classList.toggle('active', item === filter));
-        projects.forEach((project) => {
-          const categories = project.dataset.galleryCategory.split(' ');
-          project.classList.toggle('is-filtered-out', category !== 'all' && !categories.includes(category));
+        const clearFilter = filter.classList.contains('active');
+        const category = clearFilter ? '' : filter.dataset.galleryFilter;
+        filters.forEach((item) => {
+          const selected = !clearFilter && item === filter;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        });
+        document.querySelectorAll('.gallery-project').forEach((project) => {
+          const categories = (project.dataset.galleryCategory || '').split(' ');
+          project.classList.toggle('is-filtered-out', Boolean(category) && !categories.includes(category));
         });
       });
     });
@@ -522,7 +560,7 @@
     projects.forEach((project) => {
       project.tabIndex = 0;
       project.setAttribute('role', 'button');
-      project.setAttribute('aria-label', `Ampliar ${project.querySelector('img')?.alt || 'imagem'}`);
+      project.setAttribute('aria-label', `Abrir projecto ${projectData[project.dataset.projectKey]?.title || 'Nexus'}`);
       project.addEventListener('click', () => showProject(project));
       project.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -532,12 +570,12 @@
       });
     });
 
-    prevButton?.addEventListener('click', () => showRelativeProject(-1));
-    nextButton?.addEventListener('click', () => showRelativeProject(1));
+    prevButton?.addEventListener('click', () => showRelativeImage(-1));
+    nextButton?.addEventListener('click', () => showRelativeImage(1));
     window.addEventListener('keydown', (event) => {
       if (!lightbox?.classList.contains('active')) return;
-      if (event.key === 'ArrowLeft') showRelativeProject(-1);
-      if (event.key === 'ArrowRight') showRelativeProject(1);
+      if (event.key === 'ArrowLeft') showRelativeImage(-1);
+      if (event.key === 'ArrowRight') showRelativeImage(1);
     });
   }
 
@@ -645,7 +683,6 @@
     document.addEventListener('DOMContentLoaded', () => {
       initBeforeAfterSlider();
       initSpatialVisualizer();
-      initMaterialsSection();
       initBimTable();
       initFaqAccordion();
       initCadernoPdfModal();
