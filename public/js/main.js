@@ -404,6 +404,7 @@
   function initPortfolioGallery() {
     const filters = document.querySelectorAll('.gallery-filter');
     const projects = document.querySelectorAll('.gallery-project, #materiais .material-card');
+    const heroSearch = document.getElementById('hero-project-search');
     const lightbox = document.getElementById('modal-gallery-lightbox');
     const lightboxImage = document.getElementById('gallery-lightbox-image');
     const lightboxTitle = document.getElementById('gallery-lightbox-title');
@@ -477,6 +478,7 @@
     let activeProject = null;
     let activeImage = 0;
     let imageTransitionTimer = null;
+    let searchCriteria = { category: '', project: '', status: '' };
 
     if (!lightbox || !lightboxImage || !lightboxTitle) return;
 
@@ -540,21 +542,51 @@
       updateProjectImage();
     }
 
+    function applyGalleryVisibility() {
+      document.querySelectorAll('.gallery-project').forEach((project) => {
+        const categories = (project.dataset.galleryCategory || '').split(' ');
+        const projectDataForCard = projectData[project.dataset.projectKey];
+        const matchesCategory = !searchCriteria.category || categories.includes(searchCriteria.category);
+        const matchesProject = !searchCriteria.project || project.dataset.projectKey === searchCriteria.project;
+        const matchesStatus = !searchCriteria.status || projectDataForCard?.status.toLowerCase() === searchCriteria.status;
+        project.classList.toggle('is-filtered-out', !(matchesCategory && matchesProject && matchesStatus));
+      });
+    }
+
     filters.forEach((filter) => {
       filter.setAttribute('aria-pressed', 'false');
       filter.addEventListener('click', () => {
         const clearFilter = filter.classList.contains('active');
         const category = clearFilter ? '' : filter.dataset.galleryFilter;
+        searchCriteria = { category, project: '', status: '' };
         filters.forEach((item) => {
           const selected = !clearFilter && item === filter;
           item.classList.toggle('active', selected);
           item.setAttribute('aria-pressed', String(selected));
         });
-        document.querySelectorAll('.gallery-project').forEach((project) => {
-          const categories = (project.dataset.galleryCategory || '').split(' ');
-          project.classList.toggle('is-filtered-out', Boolean(category) && !categories.includes(category));
-        });
+        if (heroSearch) {
+          heroSearch.elements.service.value = category;
+          heroSearch.elements.project.value = '';
+          heroSearch.elements.status.value = '';
+        }
+        applyGalleryVisibility();
       });
+    });
+
+    heroSearch?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      searchCriteria = {
+        category: heroSearch.elements.service.value,
+        project: heroSearch.elements.project.value,
+        status: heroSearch.elements.status.value
+      };
+      filters.forEach((filter) => {
+        const selected = Boolean(searchCriteria.category) && filter.dataset.galleryFilter === searchCriteria.category;
+        filter.classList.toggle('active', selected);
+        filter.setAttribute('aria-pressed', String(selected));
+      });
+      applyGalleryVisibility();
+      document.getElementById('visualizador')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     projects.forEach((project) => {
@@ -651,13 +683,13 @@
     }
   }
 
-    function initHeroShowcaseCarousel() {
-      const image = document.getElementById('hero-project-image');
-      const name = document.getElementById('hero-project-name');
-      const category = document.getElementById('hero-project-category');
-      const counter = document.getElementById('hero-project-counter');
-      const dots = Array.from(document.querySelectorAll('.hero-carousel-dot'));
-      const arrows = Array.from(document.querySelectorAll('.hero-carousel-arrow'));
+    function initConstructionShowcaseCarousel() {
+      const image = document.getElementById('construction-showcase-image');
+      const name = document.getElementById('construction-showcase-name');
+      const category = document.getElementById('construction-showcase-category');
+      const counter = document.getElementById('construction-showcase-counter');
+      const dots = Array.from(document.querySelectorAll('.construction-easy-dot'));
+      const arrows = Array.from(document.querySelectorAll('.construction-easy-arrow'));
 
       if (!image || !name || !category || !counter || !dots.length) return;
 
@@ -692,7 +724,7 @@
 
       dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
       arrows.forEach((arrow) => arrow.addEventListener('click', () => {
-        showSlide(activeIndex + (arrow.dataset.heroDirection === 'previous' ? -1 : 1));
+        showSlide(activeIndex + (arrow.dataset.constructionDirection === 'previous' ? -1 : 1));
       }));
     }
 
@@ -735,7 +767,7 @@
       initPortfolioGallery();
       initModalsClose();
       initTelemetryClockAndCursor();
-      initHeroShowcaseCarousel();
+      initConstructionShowcaseCarousel();
       initHero3dToggle();
     });
   })();

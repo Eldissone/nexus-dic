@@ -22,7 +22,7 @@
 
 <body>
 
-  <header id="main-header">
+  <header id="main-header" class="hero-overlay-header">
     <a href="#hero" class="header-logo-wrap">
       <div class="logo">
         <img src="/assets/logo.png" alt="Logo Nexus" class="logo-img">
@@ -45,45 +45,50 @@
   </header>
 
   <main id="app">
-    <section id="hero" class="hero-showcase">
-      <div class="hero-showcase-panel">
-        <div class="hero-showcase-copy">
-          <p class="hero-kicker">NEXUS DIC <span>·</span> ARQUITECTURA <span>·</span> INTERIORES</p>
-          <h1 class="hero-main-title">Espaços com<br><em>identidade.</em></h1>
-          <p class="hero-description-text">
-            Damos forma a ideias através de projectos de arquitectura, interiores e construção pensados para a sua maneira de viver.
-          </p>
-          <div class="hero-showcase-actions">
-            <a href="#visualizador" class="hero-cta-pill">Explorar projectos <span aria-hidden="true">→</span></a>
-            <a href="#biografia" class="hero-secondary-link">Conhecer a Nexus <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-showcase-note"><span class="hero-note-line"></span> DO CONCEITO À OBRA</div>
+    <section id="hero" class="hero-main">
+      <div class="hero-main-window">
+        <img class="hero-main-background" src="/assets/images/i1.jpg"
+          alt="Residência contemporânea iluminada ao entardecer, com piscina e jardim" fetchpriority="high" />
+        <div class="hero-main-shade"></div>
+        <div class="hero-main-copy">
+          <p class="hero-main-kicker">NEXUS DIC <span>·</span> LUBANGO, ANGOLA</p>
+          <h1 class="hero-main-title">Arquitectura com propósito,<br><span>espaços para viver.</span></h1>
+          <p class="hero-description-text">Criamos espaços que aproximam a sua visão da vida real — da primeira ideia à obra.</p>
         </div>
-
-        <div class="hero-showcase-visual" aria-label="Projectos Nexus em destaque">
-          <div class="hero-project-image-wrap">
-            <img id="hero-project-image" src="/assets/images/hero_orthogonal_villa.jpg"
-              alt="Casa Horizonte — visualização arquitectónica" fetchpriority="high" />
-            <div class="hero-project-image-shade"></div>
-            <div class="hero-project-caption">
-              <span id="hero-project-category">ARQUITECTURA · RESIDENCIAL</span>
-              <strong id="hero-project-name">Casa Horizonte</strong>
-            </div>
-            <div class="hero-project-counter" id="hero-project-counter">01 <i>/</i> 03</div>
-          </div>
-          <div class="hero-visual-stamp"><span>PROJECTOS</span><strong>COM<br>IDENTIDADE</strong><i>NEXUS DIC · ANGOLA</i></div>
-          <div class="hero-visual-index" aria-hidden="true">Nº 01<br>EST. 2020</div>
-        </div>
-
-        <div class="hero-carousel-controls" aria-label="Navegação dos projectos em destaque">
-          <button class="hero-carousel-arrow" type="button" data-hero-direction="previous" aria-label="Projecto anterior">←</button>
-          <div class="hero-carousel-dots" role="group" aria-label="Escolher projecto em destaque">
-            <button type="button" class="hero-carousel-dot is-active" data-hero-slide="0" aria-label="Mostrar Casa Horizonte" aria-pressed="true"></button>
-            <button type="button" class="hero-carousel-dot" data-hero-slide="1" aria-label="Mostrar Residência Quilemba" aria-pressed="false"></button>
-            <button type="button" class="hero-carousel-dot" data-hero-slide="2" aria-label="Mostrar Villa Jardim e Piscina" aria-pressed="false"></button>
-          </div>
-          <button class="hero-carousel-arrow" type="button" data-hero-direction="next" aria-label="Próximo projecto">→</button>
-        </div>
+        <div class="hero-main-signature"><span>DESIGN · ARQUITECTURA · CONSTRUÇÃO</span><span>01 / 04</span></div>
+        <form id="hero-project-search" class="hero-project-search" aria-label="Explorar projectos Nexus">
+          <label class="hero-search-field" for="hero-search-service">
+            <span>Serviço</span>
+            <select id="hero-search-service" name="service">
+              <option value="">Todos os serviços</option>
+              <option value="construcao">Construção civil</option>
+              <option value="interiores">Design de interiores</option>
+              <option value="lighting">Lighting design</option>
+              <option value="3d">Modelagem 3D</option>
+            </select>
+          </label>
+          <label class="hero-search-field" for="hero-search-project">
+            <span>Projecto</span>
+            <select id="hero-search-project" name="project">
+              <option value="">Todos os projectos</option>
+              <option value="quilemba">Residência Quilemba</option>
+              <option value="villa-jardim">Villa Jardim &amp; Piscina</option>
+              <option value="casa-horizonte">Casa Horizonte</option>
+              <option value="apartamento-essencial">Apartamento Essencial</option>
+            </select>
+          </label>
+          <label class="hero-search-field" for="hero-search-status">
+            <span>Estado</span>
+            <select id="hero-search-status" name="status">
+              <option value="">Todos os estados</option>
+              <option value="entregue">Entregue</option>
+              <option value="em curso">Em curso</option>
+            </select>
+          </label>
+          <button class="hero-search-submit" type="submit" aria-label="Pesquisar projectos">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+        </form>
       </div>
     </section>
 
@@ -290,7 +295,7 @@
           </article>
         </div>
 
-        <div class="easy-build-block">
+        <div class="easy-build-block" id="modelagem-faseada">
           <div class="easy-build-intro">
             <span class="section-label">CONSTRUÇÃO FÁCIL · MODELAGEM DE PROJECTOS</span>
             <h2>Amplie por etapas.</h2>
@@ -333,113 +338,41 @@
           </div>
         </div>
 
-        <div class="services-bento-grid">
-
-          <!-- Card 1: Arquitetura e 3D -->
-          <article class="service-card">
-            <div class="service-card-media">
-              <img src="/assets/images/hero_orthogonal_villa.jpg" alt="Arquitetura e Visualização 3D" loading="lazy" />
-              <span class="service-card-tag">VOLUMETRIA 3D</span>
+        <div class="construction-easy-showcase">
+          <div class="construction-easy-copy">
+            <p class="construction-easy-kicker">NEXUS DIC <span>·</span> PROJECTOS COM IDENTIDADE</p>
+            <h3>Espaços com<br><em>identidade.</em></h3>
+            <p>Da primeira ideia à construção, damos forma a projectos pensados para crescer consigo e com a sua família.</p>
+            <div class="construction-easy-actions">
+              <a href="#visualizador" class="construction-easy-primary">Explorar projectos <span aria-hidden="true">→</span></a>
+              <a href="#modelagem-faseada" class="construction-easy-secondary">Ver ampliação por fases <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="service-card-body">
-              <div>
-                <h3>Arquitetura &amp; Visualização 3D</h3>
-                <p>
-                  Conceção volumétrica contemporânea, estudos de fachadas com insolação solar real, renderização
-                  fotorrealista 8K e passeios imersivos que encantam investidores e compradores.
-                </p>
-                <div class="service-pill-tags">
-                  <span class="pill-tag">Renders 8K</span>
-                  <span class="pill-tag">Fachadas Ventiladas</span>
-                  <span class="pill-tag">Animação 3D</span>
-                </div>
+            <div class="construction-easy-note"><span></span> DO CONCEITO À OBRA</div>
+          </div>
+          <div class="construction-easy-visual">
+            <div class="construction-easy-image-wrap">
+              <img id="construction-showcase-image" src="/assets/images/hero_orthogonal_villa.jpg"
+                alt="Casa Horizonte — visualização arquitectónica" loading="lazy" />
+              <div class="construction-easy-image-shade"></div>
+              <div class="construction-easy-caption">
+                <span id="construction-showcase-category">ARQUITECTURA · RESIDENCIAL</span>
+                <strong id="construction-showcase-name">Casa Horizonte</strong>
               </div>
-              <div class="service-card-footer btn-open-appointment-modal">
-                <span>SABER MAIS SOBRE 3D</span>
-                <span>→</span>
-              </div>
+              <div class="construction-easy-counter" id="construction-showcase-counter">01 <i>/</i> 03</div>
             </div>
-          </article>
-
-          <!-- Card 2: Design de Interiores -->
-          <article class="service-card">
-            <div class="service-card-media">
-              <img src="/assets/images/i2.jpg" alt="Design de Interiores com Jardim Contemplativo" loading="lazy" />
-              <span class="service-card-tag">INTERIORES</span>
+            <div class="construction-easy-stamp"><span>CONSTRUÇÃO FÁCIL</span><strong>PROJECTO<br>POR FASES</strong><i>NEXUS DIC · ANGOLA</i></div>
+          </div>
+          <div class="construction-easy-controls" aria-label="Navegação dos projectos em destaque">
+            <button type="button" class="construction-easy-arrow" data-construction-direction="previous" aria-label="Projecto anterior">←</button>
+            <div class="construction-easy-dots" role="group" aria-label="Escolher projecto em destaque">
+              <button type="button" class="construction-easy-dot is-active" data-construction-slide="0" aria-label="Mostrar Casa Horizonte" aria-pressed="true"></button>
+              <button type="button" class="construction-easy-dot" data-construction-slide="1" aria-label="Mostrar Residência Quilemba" aria-pressed="false"></button>
+              <button type="button" class="construction-easy-dot" data-construction-slide="2" aria-label="Mostrar Villa Jardim e Piscina" aria-pressed="false"></button>
             </div>
-            <div class="service-card-body">
-              <div>
-                <h3>Design de Interiores Residencial</h3>
-                <p>
-                  Planeamento minucioso de layouts, curadoria de mobiliário contemporâneo, projetos luminotécnicos com
-                  cálculos LUX e desenho técnico de marcenaria sob medida.
-                </p>
-                <div class="service-pill-tags">
-                  <span class="pill-tag">Marcenaria em Carvalho</span>
-                  <span class="pill-tag">Luz LUX / Kelvin</span>
-                  <span class="pill-tag">Mobiliário de Autor</span>
-                </div>
-              </div>
-              <div class="service-card-footer btn-open-appointment-modal">
-                <span>SABER MAIS SOBRE INTERIORES</span>
-                <span>→</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: Construção e Planeamento -->
-          <article class="service-card">
-            <div class="service-card-media">
-              <img src="/assets/images/i6.jpg" alt="Construção Civil e Coordenação Técnica" loading="lazy" />
-              <span class="service-card-tag">ENGENHARIA</span>
-            </div>
-            <div class="service-card-body">
-              <div>
-                <h3>Construção Civil &amp; Planeamento</h3>
-                <p>
-                  Projetos executivos detalhados, orçamentação transparente com mapa de quantidades, cronograma
-                  físico-financeiro rigoroso e fiscalização in loco no canteiro de obras.
-                </p>
-                <div class="service-pill-tags">
-                  <span class="pill-tag">Projetos Executivos</span>
-                  <span class="pill-tag">Fiscalização In Situ</span>
-                  <span class="pill-tag">Controle de Prazos</span>
-                </div>
-              </div>
-              <div class="service-card-footer btn-open-appointment-modal">
-                <span>SABER MAIS SOBRE CONSTRUÇÃO</span>
-                <span>→</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: Requalificação e Retrofit -->
-          <article class="service-card">
-            <div class="service-card-media">
-              <img src="/assets/images/i7.jpg" alt="Requalificação e Retrofit de Imóveis" loading="lazy" />
-              <span class="service-card-tag">RETROFIT</span>
-            </div>
-            <div class="service-card-body">
-              <div>
-                <h3>Requalificação &amp; Remodelação</h3>
-                <p>
-                  Transformação completa de edifícios e interiores degradados ou obsoletos em residências e escritórios
-                  de vanguarda com reforço estrutural e eficiência energética.
-                </p>
-                <div class="service-pill-tags">
-                  <span class="pill-tag">Diagnóstico de Estrutura</span>
-                  <span class="pill-tag">Reconversão de Espaços</span>
-                  <span class="pill-tag">Acústica Moderna</span>
-                </div>
-              </div>
-              <div class="service-card-footer btn-open-appointment-modal">
-                <span>SABER MAIS SOBRE RETROFIT</span>
-                <span>→</span>
-              </div>
-            </div>
-          </article>
-
+            <button type="button" class="construction-easy-arrow" data-construction-direction="next" aria-label="Próximo projecto">→</button>
+          </div>
         </div>
+
 
       </div>
     </section>
@@ -465,7 +398,7 @@
         <div class="gallery-filters" aria-label="Categorias da galeria">
           <button type="button" class="gallery-filter" data-gallery-filter="construcao">Construção Civil</button>
           <button type="button" class="gallery-filter" data-gallery-filter="lighting">Lighting Design</button>
-          <button type="button" class="gallery-filter" data-gallery-filter="interiores">Design de Interiores</button>
+          <button type="button" class="gallery-filter" data-gallery-filter="requalificacao">Requalificação</button>
           <button type="button" class="gallery-filter" data-gallery-filter="3d">Fotorrealismo 3D &amp; V-Ray</button>
         </div>
 
@@ -536,11 +469,7 @@
             <img src="/assets/images/projeto1/15.jpeg" alt="Visualização exterior em 3D" loading="lazy" />
             <div class="gallery-project-overlay"><span>Fotorrealismo 3D &amp; V-Ray</span></div>
           </article>
-          <article class="gallery-project" data-project-key="apartamento-essencial"
-            data-gallery-category="interiores lighting">
-            <img src="/assets/images/i7.jpg" alt="Interior com luz indireta e materiais naturais" loading="lazy" />
-            <div class="gallery-project-overlay"><span>Interiores &amp; Iluminação</span></div>
-          </article>
+         
         </div>
 
         <div class="viewer-light-card" aria-hidden="true">
