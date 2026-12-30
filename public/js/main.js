@@ -651,6 +651,51 @@
     }
   }
 
+    function initHeroShowcaseCarousel() {
+      const image = document.getElementById('hero-project-image');
+      const name = document.getElementById('hero-project-name');
+      const category = document.getElementById('hero-project-category');
+      const counter = document.getElementById('hero-project-counter');
+      const dots = Array.from(document.querySelectorAll('.hero-carousel-dot'));
+      const arrows = Array.from(document.querySelectorAll('.hero-carousel-arrow'));
+
+      if (!image || !name || !category || !counter || !dots.length) return;
+
+      const slides = [
+        { src: '/assets/images/hero_orthogonal_villa.jpg', alt: 'Casa Horizonte — visualização arquitectónica', name: 'Casa Horizonte', category: 'ARQUITECTURA · RESIDENCIAL' },
+        { src: '/assets/images/projeto1/14.jpeg', alt: 'Residência Quilemba — piscina e deck', name: 'Residência Quilemba', category: 'ARQUITECTURA · EXTERIORES' },
+        { src: '/assets/images/i4.jpg', alt: 'Villa Jardim — fachada e pátio', name: 'Villa Jardim', category: 'ARQUITECTURA · PAISAGISMO' }
+      ];
+      let activeIndex = 0;
+      let changeTimer;
+
+      const showSlide = (index) => {
+        activeIndex = (index + slides.length) % slides.length;
+        const slide = slides[activeIndex];
+        image.classList.add('is-changing');
+        window.clearTimeout(changeTimer);
+        changeTimer = window.setTimeout(() => {
+          image.src = slide.src;
+          image.alt = slide.alt;
+          name.textContent = slide.name;
+          category.textContent = slide.category;
+          counter.innerHTML = `${String(activeIndex + 1).padStart(2, '0')} <i>/</i> ${String(slides.length).padStart(2, '0')}`;
+          window.requestAnimationFrame(() => image.classList.remove('is-changing'));
+        }, 150);
+
+        dots.forEach((dot, dotIndex) => {
+          const isActive = dotIndex === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-pressed', String(isActive));
+        });
+      };
+
+      dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+      arrows.forEach((arrow) => arrow.addEventListener('click', () => {
+        showSlide(activeIndex + (arrow.dataset.heroDirection === 'previous' ? -1 : 1));
+      }));
+    }
+
     // Hero 3D WebGL / 8K Render Mode Toggle
     function initHero3dToggle() {
       const btnToggle = document.getElementById('btn-toggle-hero-3d');
@@ -690,6 +735,7 @@
       initPortfolioGallery();
       initModalsClose();
       initTelemetryClockAndCursor();
+      initHeroShowcaseCarousel();
       initHero3dToggle();
     });
   })();

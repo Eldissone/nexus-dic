@@ -45,23 +45,46 @@
   </header>
 
   <main id="app">
-    <section id="hero">
-      <div class="hero-center-content">
+    <section id="hero" class="hero-showcase">
+      <div class="hero-showcase-panel">
+        <div class="hero-showcase-copy">
+          <p class="hero-kicker">NEXUS DIC <span>·</span> ARQUITECTURA <span>·</span> INTERIORES</p>
+          <h1 class="hero-main-title">Espaços com<br><em>identidade.</em></h1>
+          <p class="hero-description-text">
+            Damos forma a ideias através de projectos de arquitectura, interiores e construção pensados para a sua maneira de viver.
+          </p>
+          <div class="hero-showcase-actions">
+            <a href="#visualizador" class="hero-cta-pill">Explorar projectos <span aria-hidden="true">→</span></a>
+            <a href="#biografia" class="hero-secondary-link">Conhecer a Nexus <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-showcase-note"><span class="hero-note-line"></span> DO CONCEITO À OBRA</div>
+        </div>
 
-        <h1 class="hero-main-title">
-          Nexus Design de Interiores & Construções
-        </h1>
+        <div class="hero-showcase-visual" aria-label="Projectos Nexus em destaque">
+          <div class="hero-project-image-wrap">
+            <img id="hero-project-image" src="/assets/images/hero_orthogonal_villa.jpg"
+              alt="Casa Horizonte — visualização arquitectónica" fetchpriority="high" />
+            <div class="hero-project-image-shade"></div>
+            <div class="hero-project-caption">
+              <span id="hero-project-category">ARQUITECTURA · RESIDENCIAL</span>
+              <strong id="hero-project-name">Casa Horizonte</strong>
+            </div>
+            <div class="hero-project-counter" id="hero-project-counter">01 <i>/</i> 03</div>
+          </div>
+          <div class="hero-visual-stamp"><span>PROJECTOS</span><strong>COM<br>IDENTIDADE</strong><i>NEXUS DIC · ANGOLA</i></div>
+          <div class="hero-visual-index" aria-hidden="true">Nº 01<br>EST. 2020</div>
+        </div>
 
-        <p class="hero-description-text">
-          Criamos <strong>Experiências Visuais</strong> que traduzem seu empreendimento e ajudam você a <strong>vender
-            mais na planta</strong> e valorizar cada espaço com identidade única.
-        </p>
-
-        <a href="#visualizador" class="hero-cta-pill">
-          Tenho Interesse
-        </a>
+        <div class="hero-carousel-controls" aria-label="Navegação dos projectos em destaque">
+          <button class="hero-carousel-arrow" type="button" data-hero-direction="previous" aria-label="Projecto anterior">←</button>
+          <div class="hero-carousel-dots" role="group" aria-label="Escolher projecto em destaque">
+            <button type="button" class="hero-carousel-dot is-active" data-hero-slide="0" aria-label="Mostrar Casa Horizonte" aria-pressed="true"></button>
+            <button type="button" class="hero-carousel-dot" data-hero-slide="1" aria-label="Mostrar Residência Quilemba" aria-pressed="false"></button>
+            <button type="button" class="hero-carousel-dot" data-hero-slide="2" aria-label="Mostrar Villa Jardim e Piscina" aria-pressed="false"></button>
+          </div>
+          <button class="hero-carousel-arrow" type="button" data-hero-direction="next" aria-label="Próximo projecto">→</button>
+        </div>
       </div>
-
     </section>
 
     <!-- ==========================================================================
