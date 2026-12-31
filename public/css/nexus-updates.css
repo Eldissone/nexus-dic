@@ -950,12 +950,6 @@ body {
   font-size: .75rem;
 }
 
-#main-header.hero-overlay-header .header-contact-pill {
-  border: 0;
-  background: #f0e638;
-  color: #101116;
-}
-
 #hero.hero-main {
   display: block;
   min-height: 98svh;
@@ -993,7 +987,7 @@ body {
 
 .hero-main-copy {
   position: absolute;
-  top: 20%;
+  top: 35%;
   right: 1.5rem;
   left: 1.5rem;
   margin: 0 auto;

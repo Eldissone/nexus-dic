@@ -184,7 +184,7 @@ h6 {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--glass-nav-border);
-  border-radius: var(--radius-pill);
+  border-radius: 5px !important;
   color: #0f172a;
   font-family: var(--font-display);
   font-size: 13.5px;
