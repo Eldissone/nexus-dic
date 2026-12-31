@@ -754,22 +754,77 @@
     });
   }
 
-  function initHorizontalRibbonWheel() {
+  function initScrollDrivenRibbon() {
+    const section = document.querySelector('.visual-ribbon-section');
     const track = document.querySelector('.visual-ribbon-track');
-    if (!track) return;
+    if (!section || !track) return;
 
-    track.addEventListener('wheel', (event) => {
-      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    let maxScroll = 0;
+    let stickyTop = 0;
+    let trackTop = 0;
+    let trackHeight = 0;
+    let scrollFrame = 0;
 
-      const lineHeight = 16;
-      const delta = event.deltaY * (event.deltaMode === 1 ? lineHeight : event.deltaMode === 2 ? track.clientWidth : 1);
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      const nextScrollLeft = Math.max(0, Math.min(maxScroll, track.scrollLeft + delta));
-      if (nextScrollLeft === track.scrollLeft) return;
+    const clearTrackPosition = () => {
+      track.style.removeProperty('position');
+      track.style.removeProperty('top');
+      track.style.removeProperty('left');
+      track.style.removeProperty('width');
+      track.style.removeProperty('z-index');
+    };
 
-      event.preventDefault();
-      track.scrollLeft = nextScrollLeft;
-    }, { passive: false });
+    const updatePosition = () => {
+      const sectionTop = window.scrollY + section.getBoundingClientRect().top;
+      const start = sectionTop + trackTop - stickyTop;
+      const end = start + maxScroll;
+
+      if (window.scrollY < start) {
+        clearTrackPosition();
+        track.scrollLeft = 0;
+        return;
+      }
+
+      if (maxScroll > 0 && window.scrollY < end) {
+        const progress = (window.scrollY - start) / maxScroll;
+        const sectionLeft = section.getBoundingClientRect().left;
+        track.style.position = 'fixed';
+        track.style.top = `${stickyTop}px`;
+        track.style.left = `${sectionLeft}px`;
+        track.style.width = `${section.clientWidth}px`;
+        track.style.zIndex = '10';
+        track.scrollLeft = maxScroll * progress;
+        return;
+      }
+
+      track.style.position = 'absolute';
+      track.style.top = `${trackTop + maxScroll}px`;
+      track.style.left = '0';
+      track.style.width = '100%';
+      track.style.removeProperty('z-index');
+      track.scrollLeft = maxScroll;
+    };
+
+    const measureRibbon = () => {
+      clearTrackPosition();
+      trackTop = track.offsetTop;
+      trackHeight = track.offsetHeight;
+      maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      section.style.height = `${trackTop + trackHeight + maxScroll}px`;
+      stickyTop = Math.max(16, window.innerHeight - trackHeight - 16);
+      updatePosition();
+    };
+
+    window.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        updatePosition();
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', measureRibbon, { passive: true });
+    window.addEventListener('load', measureRibbon, { once: true });
+    measureRibbon();
   }
 
     function initConstructionShowcaseCarousel() {
@@ -854,7 +909,7 @@
       initCadernoPdfModal();
       initAppointmentModal();
       initHeroSearchButtons();
-      initHorizontalRibbonWheel();
+      initScrollDrivenRibbon();
       initPortfolioGallery();
       initModalsClose();
       initTelemetryClockAndCursor();

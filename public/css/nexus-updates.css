@@ -327,8 +327,19 @@
 }
 
 .visual-ribbon-track {
+  scroll-snap-type: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.visual-ribbon-section {
+  position: relative;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+body {
+  overflow-x: clip;
 }
 
 .visual-ribbon-track::-webkit-scrollbar {
