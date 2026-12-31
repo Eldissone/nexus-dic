@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/freshman.css" />
-  <link rel="stylesheet" href="/css/nexus-updates.css?v=page-scroll-ribbon-3" />
+  <link rel="stylesheet" href="/css/nexus-updates.css?v=phase-diagrams-1" />
 
   <script src="/js/three-scenes.js" defer></script>
   <script src="/js/animations.js" defer></script>
@@ -58,7 +58,7 @@
         </div>
 
         <form id="hero-project-search" class="hero-project-search" aria-label="Explorar projectos Nexus">
-        
+
           <button class="hero-search-submit" type="submit" aria-label="Pesquisar projectos">
             <span class="material-symbols-outlined" aria-hidden="true">search</span>
           </button>
@@ -194,16 +194,6 @@
 
             </div>
 
-            <!-- Founder Quote Block -->
-            <!-- <div class="bio-quote-block">
-              <p class="bio-quote-text">
-                “Construo a minha trajetória através do conhecimento, expresso a minha criatividade através do design e transformo ideias em espaços com identidade, propósito e valor.”
-              </p>
-              <div class="bio-quote-author">
-                <span>—</span> Galvino Caleison Cardoso Chingulo
-              </div>
-            </div> -->
-
             <!-- Action Buttons: Download PDF and Book Consultation -->
             <div class="bio-action-group">
               <a href="/assets/Nexus_Portfolio.pdf" class="btn-bio-pdf" download="Nexus_Portfolio.pdf">
@@ -277,16 +267,71 @@
               com continuidade arquitectónica.</p>
           </div>
           <div class="phase-model" aria-label="Opções de ampliação: T1 para T2, T1 para T3 e T1 para T4">
-            <div class="phase-start"><span>BASE</span><strong>T1</strong><small>Projecto inicial</small></div>
+            <div class="phase-start">
+              <span>BASE DO PROJECTO</span>
+              <strong>T1</strong>
+              <small>Projecto inicial</small>
+              <figure class="phase-plan phase-plan-base">
+                <svg viewBox="0 0 240 120" role="img" aria-label="Esquema ilustrativo da planta base T1">
+                  <path class="plan-outline" d="M12 12h216v96H12z" />
+                  <path class="plan-wall" d="M94 12v96M160 12v96M94 68h134M160 68v40" />
+                  <path class="plan-door" d="M94 48a20 20 0 0 1 20 20M160 48a20 20 0 0 1 20 20" />
+                  <text x="42" y="59">SALA</text>
+                  <text x="119" y="43">QUARTO</text>
+                  <text x="185" y="43">WC</text>
+                  <text x="185" y="92">COZINHA</text>
+                </svg>
+              </figure>
+              <small class="phase-plan-caption">ESQUEMA ILUSTRATIVO · T1</small>
+            </div>
             <div class="phase-options">
-              <article class="phase-option"><span>FASE 01</span><strong>T1 <i>→</i> T2</strong>
-                <p>Ampliação essencial</p>
+              <article class="phase-option">
+                <div class="phase-option-copy">
+                  <span>FASE 01</span><strong>T1 <i>→</i> T2</strong>
+                  <p>Ampliação essencial</p>
+                </div>
+                <figure class="phase-plan" aria-label="Esquema de ampliação de T1 para T2">
+                  <svg viewBox="0 0 240 92" role="img" aria-label="T1 existente com um quarto novo adicionado">
+                    <path class="plan-outline" d="M8 10h132v72H8z" />
+                    <path class="plan-wall" d="M74 10v72" />
+                    <path class="plan-extension" d="M140 10h92v72h-92z" />
+                    <text x="40" y="50">T1</text><text x="186" y="50">Q2</text>
+                  </svg>
+                  <figcaption>+ 1 quarto</figcaption>
+                </figure>
               </article>
-              <article class="phase-option"><span>FASE 02</span><strong>T1 <i>→</i> T3</strong>
-                <p>Mais espaço familiar</p>
+              <article class="phase-option">
+                <div class="phase-option-copy">
+                  <span>FASE 02</span><strong>T1 <i>→</i> T3</strong>
+                  <p>Mais espaço familiar</p>
+                </div>
+                <figure class="phase-plan" aria-label="Esquema de ampliação de T1 para T3">
+                  <svg viewBox="0 0 240 92" role="img" aria-label="T1 existente com dois quartos novos adicionados">
+                    <path class="plan-outline" d="M8 10h100v72H8z" />
+                    <path class="plan-wall" d="M58 10v72" />
+                    <path class="plan-extension" d="M108 10h62v72h-62zM170 10h62v72h-62z" />
+                    <path class="plan-extension-wall" d="M170 10v72" />
+                    <text x="32" y="50">T1</text><text x="139" y="50">Q2</text><text x="201" y="50">Q3</text>
+                  </svg>
+                  <figcaption>+ 2 divisões</figcaption>
+                </figure>
               </article>
-              <article class="phase-option"><span>FASE 03</span><strong>T1 <i>→</i> T4</strong>
-                <p>Expansão completa</p>
+              <article class="phase-option">
+                <div class="phase-option-copy">
+                  <span>FASE 03</span><strong>T1 <i>→</i> T4</strong>
+                  <p>Expansão completa</p>
+                </div>
+                <figure class="phase-plan" aria-label="Esquema de ampliação de T1 para T4">
+                  <svg viewBox="0 0 240 92" role="img" aria-label="T1 existente com três quartos novos adicionados">
+                    <path class="plan-outline" d="M8 10h80v72H8z" />
+                    <path class="plan-wall" d="M48 10v72" />
+                    <path class="plan-extension" d="M88 10h48v72H88zM136 10h48v72h-48zM184 10h48v72h-48z" />
+                    <path class="plan-extension-wall" d="M136 10v72M184 10v72" />
+                    <text x="28" y="50">T1</text><text x="112" y="50">Q2</text><text x="160" y="50">Q3</text><text
+                      x="208" y="50">Q4</text>
+                  </svg>
+                  <figcaption>+ 3 divisões</figcaption>
+                </figure>
               </article>
             </div>
           </div>
@@ -324,7 +369,7 @@
               <a href="#modelagem-faseada" class="construction-easy-secondary">Ver ampliação por fases <span
                   aria-hidden="true">↗</span></a>
             </div>
-            <div class="construction-easy-note"><span></span> DO CONCEITO À OBRA</div>
+            <div class="construction-easy-note">DO CONCEITO À OBRA</div>
           </div>
           <div class="construction-easy-visual">
             <div class="construction-easy-image-wrap">
@@ -762,7 +807,7 @@
           </p>
         </div>
 
-        
+
 
         <div class="footer-col">
           <h4>Contato Direto</h4>
