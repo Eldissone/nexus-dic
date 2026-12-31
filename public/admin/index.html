@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Backoffice · Nexus DIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css?v=admin-system-1" />
+  <script src="/admin/admin.js?v=admin-system-1" defer></script>
+</head>
+<body>
+  <main id="login-screen" class="login-screen">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="login-brand" href="/" aria-label="Nexus DIC, voltar ao site">
+        <span class="brand-mark">N</span>
+        <span><strong>NEXUS DIC</strong><small>BACKOFFICE</small></span>
+      </a>
+      <div class="login-heading">
+        <span class="eyebrow">ÁREA RESERVADA</span>
+        <h1 id="login-title">Gestão do site.</h1>
+        <p>Entre com a conta de administrador para actualizar projectos, imagens e conteúdo.</p>
+      </div>
+      <form id="login-form" class="stack-form">
+        <label>Email de administrador<input name="email" type="email" autocomplete="username" required /></label>
+        <label>Palavra-passe<input name="password" type="password" autocomplete="current-password" minlength="12" required /></label>
+        <button class="button button-primary button-wide" type="submit">Entrar no backoffice <span aria-hidden="true">→</span></button>
+        <p id="login-error" class="form-message" role="status"></p>
+      </form>
+      <a class="login-return" href="/">← Voltar ao site</a>
+    </section>
+    <div class="login-side-note"><span>DESIGN · PROJECTOS · IMAGENS</span><strong>O conteúdo da Nexus<br />num só lugar.</strong></div>
+  </main>
+
+  <div id="backoffice" class="backoffice" hidden>
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/" aria-label="Nexus DIC, voltar ao site">
+        <span class="brand-mark">N</span>
+        <span><strong>NEXUS DIC</strong><small>BACKOFFICE</small></span>
+      </a>
+      <div class="sidebar-label">GESTÃO DO SITE</div>
+      <nav class="sidebar-nav" aria-label="Secções do backoffice">
+        <button type="button" class="nav-item is-active" data-view="overview"><span>01</span> Visão geral</button>
+        <button type="button" class="nav-item" data-view="main-hero"><span>02</span> Hero principal</button>
+        <button type="button" class="nav-item" data-view="projects"><span>03</span> Projectos e galeria</button>
+        <button type="button" class="nav-item" data-view="construction-hero"><span>04</span> Construção Fácil</button>
+        <button type="button" class="nav-item" data-view="media"><span>05</span> Biblioteca de imagens</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/" target="_blank" rel="noreferrer">Abrir site <span aria-hidden="true">↗</span></a>
+        <button id="logout-button" type="button">Terminar sessão</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div><span class="eyebrow">NEXUS DIC / CONTEÚDO</span><h1 id="page-heading">Visão geral</h1></div>
+        <div class="admin-identity"><span class="identity-dot"></span><span id="admin-email">Administrador</span></div>
+      </header>
+
+      <section class="view is-visible" data-panel="overview">
+        <div class="welcome-panel">
+          <div><span class="eyebrow">PAINEL DE CONTROLO</span><h2>O conteúdo da Nexus, organizado.</h2><p>Edite os destaques, actualize os projectos e mantenha a galeria em dia.</p></div>
+          <a class="button button-dark" href="/" target="_blank" rel="noreferrer">Ver site <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>PROJECTOS</span><strong id="stat-projects">—</strong><small>Registos na galeria</small></article>
+          <article class="stat-card"><span>IMAGENS</span><strong id="stat-images">—</strong><small>Imagens em projectos</small></article>
+          <article class="stat-card"><span>DESTAQUES</span><strong id="stat-slides">—</strong><small>Slides de Construção Fácil</small></article>
+        </div>
+        <div class="overview-grid">
+          <article class="info-card"><span class="eyebrow">EDIÇÃO RÁPIDA</span><h3>Actualizar um destaque</h3><p>Altere a fotografia, o título e o texto de abertura.</p><button class="text-action" type="button" data-go="main-hero">Editar hero principal →</button></article>
+          <article class="info-card"><span class="eyebrow">PORTFÓLIO</span><h3>Adicionar um projecto</h3><p>Crie o registo e associe imagens às categorias da galeria.</p><button class="text-action" type="button" data-go="projects" data-new-project="true">Criar projecto →</button></article>
+        </div>
+      </section>
+
+      <section class="view" data-panel="main-hero" hidden>
+        <div class="view-intro"><span class="eyebrow">01 / ABERTURA DO SITE</span><h2>Hero principal</h2><p>Edite o texto e a imagem do primeiro ecrã da página.</p></div>
+        <form id="main-hero-form" class="editor-card">
+          <div class="form-grid">
+            <label class="field-wide">Linha de apoio<input name="kicker" maxlength="120" required /></label>
+            <label>Título — linha 1<input name="title" maxlength="160" required /></label>
+            <label>Título — linha 2<input name="titleEmphasis" maxlength="160" /></label>
+            <label class="field-wide">Texto de apoio<textarea name="subtitle" rows="3" maxlength="600"></textarea></label>
+            <label class="field-wide">Endereço da imagem<input name="imageUrl" type="text" maxlength="2048" required /></label>
+            <label class="field-wide">Texto alternativo da imagem<input name="imageAlt" maxlength="250" /></label>
+          </div>
+          <div class="upload-row"><label class="button button-light upload-button">Carregar imagem<input id="main-hero-upload" type="file" accept="image/jpeg,image/png,image/webp" /></label><span>JPEG, PNG ou WebP · até 12 MB</span></div>
+          <div id="main-hero-preview" class="hero-preview"></div>
+          <div class="form-footer"><span class="updated-at" data-updated="main_hero"></span><button class="button button-primary" type="submit">Guardar alterações <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+
+      <section class="view" data-panel="projects" hidden>
+        <div class="view-intro view-intro-row"><div><span class="eyebrow">03 / PORTFÓLIO NEXUS</span><h2>Projectos e galeria</h2><p>Edite os dados do projecto e gira as imagens que aparecem na galeria.</p></div><button id="new-project-button" class="button button-primary" type="button">+ Novo projecto</button></div>
+        <div class="project-manager">
+          <div class="project-list-column"><div class="subheading"><span>PROJECTOS</span><small id="project-list-count">0 registos</small></div><div id="project-list" class="project-list"></div></div>
+          <div id="project-editor-empty" class="empty-editor"><span class="empty-mark">↗</span><h3>Escolha um projecto</h3><p>Seleccione um registo à esquerda ou crie um novo para começar a editar.</p></div>
+          <section id="project-editor" class="project-editor" hidden>
+            <div class="editor-heading"><div><span class="eyebrow" id="project-form-label">NOVO PROJECTO</span><h3 id="project-form-title">Dados do projecto</h3></div><button id="delete-project-button" class="button button-danger-quiet" type="button" hidden>Eliminar projecto</button></div>
+            <form id="project-details-form">
+              <input type="hidden" name="id" />
+              <div class="form-grid">
+                <label>Nome<input name="title" maxlength="160" required /></label>
+                <label>Identificador<input name="slug" maxlength="100" required /></label>
+                <label class="field-wide">Serviços / categoria<input name="service" maxlength="160" placeholder="Arquitectura · Interiores" /></label>
+                <label class="field-wide">Descrição<textarea name="description" rows="4" maxlength="3000"></textarea></label>
+                <label>Cliente<input name="client" maxlength="160" /></label>
+                <label>Estado<select name="status"><option>Em curso</option><option>Entregue</option><option>Em desenvolvimento</option></select></label>
+                <label>Local<input name="location" maxlength="160" /></label>
+                <label>Ordem na galeria<input name="sortOrder" type="number" min="0" max="10000" value="0" /></label>
+                <label class="check-field field-wide"><input name="isFeatured" type="checkbox" /> Marcar como projecto em destaque</label>
+              </div>
+              <div class="form-footer"><span></span><button class="button button-primary" type="submit">Guardar projecto <span aria-hidden="true">→</span></button></div>
+            </form>
+            <section id="project-images-section" class="project-images-section" hidden>
+              <div class="subheading"><span>IMAGENS DO PROJECTO</span><small id="project-images-count">0 imagens</small></div>
+              <div id="project-images" class="project-images"></div>
+              <form id="add-project-image-form" class="add-image-form">
+                <div><strong>Adicionar imagem</strong><p>A imagem será convertida para WebP e guardada na biblioteca.</p></div>
+                <label class="upload-drop"><span>Escolher imagem</span><input name="image" type="file" accept="image/jpeg,image/png,image/webp" required /></label>
+                <label>Texto alternativo<input name="altText" maxlength="250" placeholder="Descreva a imagem" /></label>
+                <label>Categoria<select name="categoryKey"><option value="construcao">Construção Civil</option><option value="interiores">Design de Interiores</option><option value="lighting">Lighting Design</option><option value="3d">Fotorrealismo 3D &amp; V-Ray</option></select></label>
+                <button class="button button-dark" type="submit">Adicionar imagem <span aria-hidden="true">→</span></button>
+              </form>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" data-panel="construction-hero" hidden>
+        <div class="view-intro"><span class="eyebrow">04 / SECÇÃO DE SERVIÇO</span><h2>Construção Fácil</h2><p>Edite o texto, as ligações e os projectos do carrossel.</p></div>
+        <form id="construction-hero-form" class="editor-card">
+          <div class="form-grid">
+            <label class="field-wide">Linha de apoio<input name="kicker" maxlength="120" required /></label>
+            <label>Título — linha 1<input name="title" maxlength="160" required /></label>
+            <label>Título — linha 2<input name="titleEmphasis" maxlength="160" /></label>
+            <label class="field-wide">Texto<input name="body" maxlength="1000" /></label>
+            <label>Botão principal<input name="primaryText" maxlength="100" /></label>
+            <label>Ligação principal<input name="primaryHref" maxlength="2048" /></label>
+            <label>Botão secundário<input name="secondaryText" maxlength="100" /></label>
+            <label>Ligação secundária<input name="secondaryHref" maxlength="2048" /></label>
+          </div>
+          <div class="section-divider"><div><span class="eyebrow">CARROSSEL DE PROJECTOS</span><h3>Imagens em destaque</h3><p>Arrume os slides pela ordem em que quer apresentá-los.</p></div><button id="add-construction-slide" class="button button-light" type="button">+ Adicionar slide</button></div>
+          <div id="construction-slides" class="construction-slides"></div>
+          <div class="form-footer"><span class="updated-at" data-updated="construction_hero"></span><button class="button button-primary" type="submit">Guardar alterações <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+
+      <section class="view" data-panel="media" hidden>
+        <div class="view-intro view-intro-row"><div><span class="eyebrow">05 / FICHEIROS</span><h2>Biblioteca de imagens</h2><p>Imagens carregadas no backoffice. Ficheiros usados no site não podem ser apagados.</p></div><label class="button button-primary upload-button">+ Carregar imagem<input id="media-library-upload" type="file" accept="image/jpeg,image/png,image/webp" /></label></div>
+        <div id="media-library" class="media-library"></div>
+      </section>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

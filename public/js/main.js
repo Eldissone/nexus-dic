@@ -2,6 +2,97 @@
 (function () {
   'use strict';
 
+  let managedSiteData = null;
+
+  function applyManagedSiteContent(data) {
+    if (!data || typeof data !== 'object') return;
+    managedSiteData = data;
+    const mainHero = data.sections?.main_hero;
+    if (mainHero) {
+      const background = document.querySelector('.hero-main-background');
+      const kicker = document.getElementById('hero-main-kicker');
+      const title = document.getElementById('hero-title-main');
+      const emphasis = document.getElementById('hero-title-emphasis');
+      const description = document.getElementById('hero-description-text');
+      if (background && mainHero.imageUrl) background.src = mainHero.imageUrl;
+      if (background && mainHero.imageAlt) background.alt = mainHero.imageAlt;
+      if (kicker) kicker.textContent = mainHero.kicker || '';
+      if (title) title.textContent = mainHero.title || '';
+      if (emphasis) emphasis.textContent = mainHero.titleEmphasis || '';
+      if (description) description.textContent = mainHero.subtitle || '';
+    }
+
+    const construction = data.sections?.construction_hero;
+    if (construction) {
+      const textTargets = [
+        ['construction-easy-kicker', construction.kicker],
+        ['construction-easy-title', construction.title],
+        ['construction-easy-title-emphasis', construction.titleEmphasis],
+        ['construction-easy-body', construction.body]
+      ];
+      textTargets.forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element && typeof value === 'string') element.textContent = value;
+      });
+      const primary = document.getElementById('construction-easy-primary');
+      const secondary = document.getElementById('construction-easy-secondary');
+      if (primary) {
+        primary.href = construction.primaryHref || '#visualizador';
+        if (primary.firstChild) primary.firstChild.nodeValue = `${construction.primaryText || 'Explorar projectos'} `;
+      }
+      if (secondary) {
+        secondary.href = construction.secondaryHref || '#modelagem-faseada';
+        if (secondary.firstChild) secondary.firstChild.nodeValue = `${construction.secondaryText || 'Ver ampliação por fases'} `;
+      }
+      const image = document.getElementById('construction-showcase-image');
+      if (image && construction.slides?.[0]) {
+        image.src = construction.slides[0].src;
+        image.alt = construction.slides[0].alt || construction.slides[0].name;
+      }
+    }
+
+    const gallery = document.querySelector('.portfolio-gallery-grid');
+    if (gallery && Array.isArray(data.projects)) {
+      const labels = {
+        construcao: 'Construção Civil',
+        interiores: 'Design de Interiores',
+        lighting: 'Lighting Design',
+        '3d': 'Fotorrealismo 3D & V-Ray'
+      };
+      const cards = [];
+      for (const project of data.projects) {
+        for (const image of project.images || []) {
+          const card = document.createElement('article');
+          card.className = 'gallery-project';
+          card.dataset.projectKey = project.slug;
+          card.dataset.galleryCategory = image.categoryKey || 'construcao';
+          const img = document.createElement('img');
+          img.src = image.src;
+          img.alt = image.alt || project.title;
+          img.loading = 'lazy';
+          const overlay = document.createElement('div');
+          overlay.className = 'gallery-project-overlay';
+          const label = document.createElement('span');
+          label.textContent = labels[image.categoryKey] || project.service || 'Projecto Nexus';
+          overlay.append(label);
+          card.append(img, overlay);
+          cards.push(card);
+        }
+      }
+      if (cards.length) gallery.replaceChildren(...cards);
+    }
+  }
+
+  async function loadManagedSiteContent() {
+    try {
+      const response = await fetch('/api/site', { headers: { Accept: 'application/json' } });
+      if (!response.ok) return;
+      applyManagedSiteContent(await response.json());
+    } catch (error) {
+      console.info('Conteúdo gerido indisponível; a página estática continua activa.', error);
+    }
+  }
+
   function initBeforeAfterSlider() {
     const stage = document.querySelector('.before-after-stage');
     const beforeWrap = document.querySelector('.stage-image-wrap-before');
@@ -423,7 +514,7 @@
     const thumbnails = document.getElementById('project-gallery-thumbnails');
     const prevButton = document.querySelector('.gallery-lightbox-prev');
     const nextButton = document.querySelector('.gallery-lightbox-next');
-    const projectData = {
+    const fallbackProjectData = {
       quilemba: {
         title: 'Residência Quilemba',
         category: 'Arquitectura · Interiores · Iluminação',
@@ -480,6 +571,13 @@
         ]
       }
     };
+    const projectData = managedSiteData?.projects?.length
+      ? Object.fromEntries(managedSiteData.projects.map((project) => [project.slug, {
+        ...project,
+        category: project.service,
+        images: (project.images || []).map((image) => ({ src: image.src, alt: image.alt }))
+      }]))
+      : fallbackProjectData;
     let activeProject = null;
     let activeImage = 0;
     let imageTransitionTimer = null;
@@ -832,18 +930,40 @@
       const name = document.getElementById('construction-showcase-name');
       const category = document.getElementById('construction-showcase-category');
       const counter = document.getElementById('construction-showcase-counter');
-      const dots = Array.from(document.querySelectorAll('.construction-easy-dot'));
+      const dotsContainer = document.querySelector('.construction-easy-dots');
       const arrows = Array.from(document.querySelectorAll('.construction-easy-arrow'));
 
-      if (!image || !name || !category || !counter || !dots.length) return;
+      if (!image || !name || !category || !counter) return;
 
-      const slides = [
+      const fallbackSlides = [
         { src: '/assets/images/hero_orthogonal_villa.jpg', alt: 'Casa Horizonte — visualização arquitectónica', name: 'Casa Horizonte', category: 'ARQUITECTURA · RESIDENCIAL' },
         { src: '/assets/images/projeto1/14.jpeg', alt: 'Residência Quilemba — piscina e deck', name: 'Residência Quilemba', category: 'ARQUITECTURA · EXTERIORES' },
         { src: '/assets/images/i4.jpg', alt: 'Villa Jardim — fachada e pátio', name: 'Villa Jardim', category: 'ARQUITECTURA · PAISAGISMO' }
       ];
+      const slides = managedSiteData?.sections?.construction_hero?.slides?.length
+        ? managedSiteData.sections.construction_hero.slides.map((slide) => ({
+          src: slide.src,
+          alt: slide.alt || slide.name,
+          name: slide.name,
+          category: slide.category
+        }))
+        : fallbackSlides;
+      if (dotsContainer && managedSiteData?.sections?.construction_hero?.slides?.length) {
+        dotsContainer.replaceChildren(...slides.map((slide, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `construction-easy-dot${index === 0 ? ' is-active' : ''}`;
+          dot.dataset.constructionSlide = String(index);
+          dot.setAttribute('aria-label', `Mostrar ${slide.name}`);
+          dot.setAttribute('aria-pressed', String(index === 0));
+          return dot;
+        }));
+      }
+      const dots = Array.from(document.querySelectorAll('.construction-easy-dot'));
       let activeIndex = 0;
       let changeTimer;
+
+      if (!slides.length || (dotsContainer && !dots.length)) return;
 
       const showSlide = (index) => {
         activeIndex = (index + slides.length) % slides.length;
@@ -870,6 +990,7 @@
       arrows.forEach((arrow) => arrow.addEventListener('click', () => {
         showSlide(activeIndex + (arrow.dataset.constructionDirection === 'previous' ? -1 : 1));
       }));
+      showSlide(0);
     }
 
     // Hero 3D WebGL / 8K Render Mode Toggle
@@ -910,10 +1031,12 @@
       initAppointmentModal();
       initHeroSearchButtons();
       initScrollDrivenRibbon();
-      initPortfolioGallery();
       initModalsClose();
       initTelemetryClockAndCursor();
-      initConstructionShowcaseCarousel();
       initHero3dToggle();
+      loadManagedSiteContent().finally(() => {
+        initPortfolioGallery();
+        initConstructionShowcaseCarousel();
+      });
     });
   })();

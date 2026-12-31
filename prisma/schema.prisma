@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminSession {
+  tokenHash  String   @id @map("token_hash")
+  csrfToken  String   @map("csrf_token")
+  adminEmail String   @map("admin_email")
+  expiresAt  DateTime @map("expires_at") @db.Timestamptz(6)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([expiresAt], map: "admin_sessions_expiry_idx")
+  @@map("admin_sessions")
+}
+
+model MediaAsset {
+  id            String         @id @default(uuid()) @db.Uuid
+  storageKey    String         @unique @map("storage_key")
+  publicUrl     String         @unique @map("public_url")
+  originalName  String         @map("original_name")
+  mimeType      String         @map("mime_type")
+  byteSize      Int            @map("byte_size")
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  projectImages ProjectImage[]
+
+  @@map("media_assets")
+}
+
+model Project {
+  id          String         @id @default(uuid()) @db.Uuid
+  slug        String         @unique
+  title       String
+  service     String         @default("")
+  description String         @default("")
+  client      String         @default("")
+  status      String         @default("Em curso")
+  location    String         @default("")
+  isFeatured  Boolean        @default(false) @map("is_featured")
+  sortOrder   Int            @default(0) @map("sort_order")
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  images      ProjectImage[]
+
+  @@index([sortOrder, createdAt], map: "projects_order_idx")
+  @@map("projects")
+}
+
+model ProjectImage {
+  id          String      @id @default(uuid()) @db.Uuid
+  projectId   String      @map("project_id") @db.Uuid
+  mediaId     String?     @map("media_id") @db.Uuid
+  imageUrl    String      @map("image_url")
+  altText     String      @default("") @map("alt_text")
+  categoryKey String      @default("construcao") @map("category_key")
+  sortOrder   Int         @default(0) @map("sort_order")
+  createdAt   DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  media       MediaAsset? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, sortOrder, createdAt], map: "project_images_project_order_idx")
+  @@map("project_images")
+}
+
+model SiteSection {
+  sectionKey String   @id @map("section_key")
+  content    Json     @db.JsonB
+  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("site_sections")
+}

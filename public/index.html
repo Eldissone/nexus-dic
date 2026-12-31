@@ -17,7 +17,7 @@
 
   <script src="/js/three-scenes.js" defer></script>
   <script src="/js/animations.js" defer></script>
-  <script src="/js/main.js?v=page-scroll-ribbon-3" defer></script>
+  <script src="/js/main.js?v=cms-backoffice-1" defer></script>
 </head>
 
 <body>
@@ -51,9 +51,10 @@
           alt="Residência contemporânea iluminada ao entardecer, com piscina e jardim" fetchpriority="high" />
         <div class="hero-main-shade"></div>
         <div class="hero-main-copy">
-          <p class="hero-main-kicker">NEXUS DIC <span>·</span> LUBANGO, ANGOLA</p>
-          <h1 class="hero-main-title">Arquitectura com propósito,<br><span>espaços para viver.</span></h1>
-          <p class="hero-description-text">Criamos espaços que aproximam a sua visão da vida real — da primeira ideia à
+          <p class="hero-main-kicker" id="hero-main-kicker">NEXUS DIC · LUBANGO, ANGOLA</p>
+          <h1 class="hero-main-title"><span id="hero-title-main">Arquitectura com propósito,</span><br><span
+              id="hero-title-emphasis">espaços para viver.</span></h1>
+          <p class="hero-description-text" id="hero-description-text">Criamos espaços que aproximam a sua visão da vida real — da primeira ideia à
             obra.</p>
         </div>
 
@@ -66,9 +67,6 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-           SECTION: BIOGRAFIA DO FUNDADOR (Galvino Caleison Cardoso Chingulo)
-           ========================================================================== -->
     <section id="biografia" class="biografia-section">
       <div class="container">
 
@@ -84,20 +82,7 @@
                   <span class="bio-badge-dot"></span>
                   Fundador &amp; Diretor Criativo
                 </div>
-                <div class="bio-portrait-info-pill">
-                  <div class="bio-portrait-name">Galvino Caleison Cardoso Chingulo</div>
-                  <div class="bio-portrait-role">
-                    <span>✦</span> Designer de Interiores &amp; Lighting Specialist
-                  </div>
-                  <div class="bio-portrait-loc">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    Lubango, Huíla — Angola
-                  </div>
-                </div>
+        
               </div>
             </div>
 
@@ -140,9 +125,6 @@
               identidade única.
             </p>
 
-            <!-- <p class="bio-body-text">
-              Com formação sólida em <strong>Construção Civil</strong> pelo Instituto Politécnico da Humpata, compreende os princípios construtivos, cálculo de materiais e o rigor de execução das obras. Direcionou o seu talento criativo para o <strong>Design de Interiores</strong> e o <strong>Lighting Design</strong> de alto padrão, capacitando-se em instituições conceituadas como a <em>Escola Brasileira de Lighting Design</em> e a <em>Academy Trash A</em> em Luanda. Através da <strong>Nexus</strong>, assina projetos autorais que combinam sensibilidade sensorial, modelação técnica de ponta e representação fotorrealista 8K.
-            </p> -->
 
             <!-- 4 Pillars of Formation & Specialization from Autobiography -->
             <h4 class="bio-pillars-title">Formação Académica &amp; Especializações</h4>
@@ -205,13 +187,13 @@
                   <polyline points="9 15 12 18 15 15"></polyline>
                 </svg>
                 <div class="btn-bio-pdf-content">
-                  <span class="btn-bio-pdf-title">Descarregar Portefólio Nexus</span>
+                  <span class="btn-bio-pdf-title">Descarregar Portefólio</span>
                   <span class="btn-bio-pdf-sub">Projectos e apresentação • PDF</span>
                 </div>
               </a>
 
               <a href="tel:+244923000000" class="btn-bio-contact">
-                <span>Solicitar Projeto com o Fundador →</span>
+                <span>Solicitar Projeto  →</span>
               </a>
             </div>
           </div>
@@ -339,9 +321,6 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-           SECTION: ESPECIALIDADES & SERVIÇOS (Light Bento Grid)
-           ========================================================================== -->
     <section id="servicos">
       <div class="container">
 
@@ -359,14 +338,15 @@
 
         <div class="construction-easy-showcase">
           <div class="construction-easy-copy">
-            <p class="construction-easy-kicker">NEXUS DIC <span>·</span> PROJECTOS COM IDENTIDADE</p>
-            <h3>Espaços com<br><em>identidade.</em></h3>
-            <p>Da primeira ideia à construção, damos forma a projectos pensados para crescer consigo e com a sua
+            <p class="construction-easy-kicker" id="construction-easy-kicker">NEXUS DIC · PROJECTOS COM IDENTIDADE</p>
+            <h3><span id="construction-easy-title">Espaços com</span><br><em
+                id="construction-easy-title-emphasis">identidade.</em></h3>
+            <p id="construction-easy-body">Da primeira ideia à construção, damos forma a projectos pensados para crescer consigo e com a sua
               família.</p>
             <div class="construction-easy-actions">
-              <a href="#visualizador" class="construction-easy-primary">Explorar projectos <span
+              <a href="#visualizador" id="construction-easy-primary" class="construction-easy-primary">Explorar projectos <span
                   aria-hidden="true">→</span></a>
-              <a href="#modelagem-faseada" class="construction-easy-secondary">Ver ampliação por fases <span
+              <a href="#modelagem-faseada" id="construction-easy-secondary" class="construction-easy-secondary">Ver ampliação por fases <span
                   aria-hidden="true">↗</span></a>
             </div>
             <div class="construction-easy-note">DO CONCEITO À OBRA</div>
@@ -405,9 +385,6 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-           SECTION: VISUALIZADOR ESPACIAL 3D (Clean Light HUD)
-           ========================================================================== -->
     <section id="visualizador">
       <div class="container">
 
@@ -426,6 +403,8 @@
         <div class="gallery-filters" aria-label="Categorias da galeria">
           <button type="button" class="gallery-filter active" data-gallery-filter="construcao"
             aria-pressed="true">Construção Civil</button>
+          <button type="button" class="gallery-filter" data-gallery-filter="interiores"
+            aria-pressed="false">Design de Interiores</button>
           <button type="button" class="gallery-filter" data-gallery-filter="lighting">Lighting Design</button>
           <button type="button" class="gallery-filter" data-gallery-filter="3d">Fotorrealismo 3D &amp; V-Ray</button>
         </div>
@@ -541,9 +520,7 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-           SECTION: PROJECTOS EM DESTAQUE
-           ========================================================================== -->
+   
     <section id="materiais">
       <div class="container">
 

@@ -1134,6 +1134,10 @@ body {
   font-weight: 300;
 }
 
+#hero.hero-main .hero-main-title #hero-title-main {
+  font-weight: 500;
+}
+
 #hero.hero-main .hero-description-text {
   max-width: 640px;
   margin: clamp(1rem, 1.7vw, 1.55rem) auto 0;
