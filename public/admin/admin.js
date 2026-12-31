@@ -59,7 +59,8 @@
     const labels = {
       overview: 'Visão geral',
       'main-hero': 'Hero principal',
-      projects: 'Projectos e galeria',
+      'complete-projects': 'Projectos Completos',
+      'project-gallery': 'Galeria de projectos',
       'construction-hero': 'Construção Fácil',
       media: 'Biblioteca de imagens'
     };
@@ -131,30 +132,43 @@
   }
 
   function renderProjects() {
-    const list = document.getElementById('project-list');
-    list.replaceChildren();
-    document.getElementById('project-list-count').textContent = `${projects.length} registos`;
-    if (!projects.length) {
-      list.append(emptyState('Ainda não existem projectos. Crie o primeiro para começar.'));
-    }
-    for (const project of projects) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `project-list-item${selectedProjectId === project.id ? ' is-active' : ''}`;
-      const image = document.createElement('img');
-      image.src = project.images[0]?.src || '/assets/logo.png';
-      image.alt = '';
-      const text = document.createElement('span');
-      const title = document.createElement('strong');
-      title.textContent = project.title;
-      const status = document.createElement('small');
-      status.textContent = `${project.status} · ${project.images.length} imagens`;
-      text.append(title, status);
-      button.append(image, text);
-      button.addEventListener('click', () => selectProject(project.id));
-      list.append(button);
+    const lists = [
+      {
+        element: document.getElementById('project-list'),
+        count: document.getElementById('project-list-count'),
+        emptyMessage: 'Ainda não existem projectos. Crie o primeiro para começar.'
+      },
+      {
+        element: document.getElementById('gallery-project-list'),
+        count: document.getElementById('gallery-project-list-count'),
+        emptyMessage: 'Ainda não existem projectos para organizar.'
+      }
+    ];
+    for (const list of lists) {
+      list.element.replaceChildren();
+      list.count.textContent = `${projects.length} registos`;
+      if (!projects.length) list.element.append(emptyState(list.emptyMessage));
+      for (const project of projects) list.element.append(createProjectListItem(project));
     }
     renderDashboard();
+  }
+
+  function createProjectListItem(project) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `project-list-item${selectedProjectId === project.id ? ' is-active' : ''}`;
+    const image = document.createElement('img');
+    image.src = project.images[0]?.src || '/assets/logo.png';
+    image.alt = '';
+    const text = document.createElement('span');
+    const title = document.createElement('strong');
+    title.textContent = project.title;
+    const status = document.createElement('small');
+    status.textContent = `${project.status} · ${project.images.length} imagens`;
+    text.append(title, status);
+    button.append(image, text);
+    button.addEventListener('click', () => selectProject(project.id));
+    return button;
   }
 
   function emptyState(message) {
@@ -178,7 +192,9 @@
     document.getElementById('project-form-label').textContent = 'PROJECTO / EDITAR';
     document.getElementById('project-form-title').textContent = project.title;
     document.getElementById('delete-project-button').hidden = false;
+    document.getElementById('gallery-project-empty').hidden = true;
     document.getElementById('project-images-section').hidden = false;
+    document.getElementById('gallery-project-title').textContent = project.title;
     renderProjectImages(project);
     renderProjects();
   }
@@ -197,6 +213,7 @@
     document.getElementById('project-form-title').textContent = 'Dados do projecto';
     document.getElementById('delete-project-button').hidden = true;
     document.getElementById('project-images-section').hidden = true;
+    document.getElementById('gallery-project-empty').hidden = false;
     renderProjects();
     document.getElementById('project-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -273,6 +290,8 @@
       selectedProjectId = '';
       document.getElementById('project-editor').hidden = true;
       document.getElementById('project-editor-empty').hidden = false;
+      document.getElementById('project-images-section').hidden = true;
+      document.getElementById('gallery-project-empty').hidden = false;
     }
   }
 
@@ -457,6 +476,10 @@
       if (button.dataset.newProject) startNewProject();
     }));
     document.getElementById('new-project-button').addEventListener('click', startNewProject);
+    document.getElementById('edit-project-details-button').addEventListener('click', () => {
+      setView('complete-projects');
+      if (selectedProjectId) selectProject(selectedProjectId);
+    });
 
     document.getElementById('logout-button').addEventListener('click', async () => {
       try { await api('/api/admin/logout', { method: 'POST', body: {} }); }
@@ -537,6 +560,8 @@
         await loadAllContent();
         document.getElementById('project-editor').hidden = true;
         document.getElementById('project-editor-empty').hidden = false;
+        document.getElementById('project-images-section').hidden = true;
+        document.getElementById('gallery-project-empty').hidden = false;
         showToast('Projecto eliminado.');
       } catch (error) { showToast(error.message, true); }
     });

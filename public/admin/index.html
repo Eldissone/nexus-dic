@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/admin/admin.css?v=admin-system-1" />
-  <script src="/admin/admin.js?v=admin-system-1" defer></script>
+  <link rel="stylesheet" href="/admin/admin.css?v=admin-projects-separated-3" />
+  <script src="/admin/admin.js?v=admin-projects-separated-3" defer></script>
 </head>
 <body>
   <main id="login-screen" class="login-screen">
@@ -44,9 +44,10 @@
       <nav class="sidebar-nav" aria-label="Secções do backoffice">
         <button type="button" class="nav-item is-active" data-view="overview"><span>01</span> Visão geral</button>
         <button type="button" class="nav-item" data-view="main-hero"><span>02</span> Hero principal</button>
-        <button type="button" class="nav-item" data-view="projects"><span>03</span> Projectos e galeria</button>
-        <button type="button" class="nav-item" data-view="construction-hero"><span>04</span> Construção Fácil</button>
-        <button type="button" class="nav-item" data-view="media"><span>05</span> Biblioteca de imagens</button>
+        <button type="button" class="nav-item" data-view="complete-projects"><span>03</span> Projectos Completos</button>
+        <button type="button" class="nav-item" data-view="project-gallery"><span>04</span> Galeria de projectos</button>
+        <button type="button" class="nav-item" data-view="construction-hero"><span>05</span> Construção Fácil</button>
+        <button type="button" class="nav-item" data-view="media"><span>06</span> Biblioteca de imagens</button>
       </nav>
       <div class="sidebar-bottom">
         <a href="/" target="_blank" rel="noreferrer">Abrir site <span aria-hidden="true">↗</span></a>
@@ -66,13 +67,13 @@
           <a class="button button-dark" href="/" target="_blank" rel="noreferrer">Ver site <span aria-hidden="true">↗</span></a>
         </div>
         <div class="stat-grid">
-          <article class="stat-card"><span>PROJECTOS</span><strong id="stat-projects">—</strong><small>Registos na galeria</small></article>
+          <article class="stat-card"><span>PROJECTOS COMPLETOS</span><strong id="stat-projects">—</strong><small>Registos do portfólio</small></article>
           <article class="stat-card"><span>IMAGENS</span><strong id="stat-images">—</strong><small>Imagens em projectos</small></article>
           <article class="stat-card"><span>DESTAQUES</span><strong id="stat-slides">—</strong><small>Slides de Construção Fácil</small></article>
         </div>
         <div class="overview-grid">
           <article class="info-card"><span class="eyebrow">EDIÇÃO RÁPIDA</span><h3>Actualizar um destaque</h3><p>Altere a fotografia, o título e o texto de abertura.</p><button class="text-action" type="button" data-go="main-hero">Editar hero principal →</button></article>
-          <article class="info-card"><span class="eyebrow">PORTFÓLIO</span><h3>Adicionar um projecto</h3><p>Crie o registo e associe imagens às categorias da galeria.</p><button class="text-action" type="button" data-go="projects" data-new-project="true">Criar projecto →</button></article>
+          <article class="info-card"><span class="eyebrow">PORTFÓLIO</span><h3>Adicionar um projecto</h3><p>Crie o registo e associe imagens às categorias da galeria.</p><button class="text-action" type="button" data-go="complete-projects" data-new-project="true">Criar projecto →</button></article>
         </div>
       </section>
 
@@ -93,10 +94,10 @@
         </form>
       </section>
 
-      <section class="view" data-panel="projects" hidden>
-        <div class="view-intro view-intro-row"><div><span class="eyebrow">03 / PORTFÓLIO NEXUS</span><h2>Projectos e galeria</h2><p>Edite os dados do projecto e gira as imagens que aparecem na galeria.</p></div><button id="new-project-button" class="button button-primary" type="button">+ Novo projecto</button></div>
+      <section class="view" data-panel="complete-projects" hidden>
+        <div class="view-intro view-intro-row"><div><span class="eyebrow">03 / PORTFÓLIO NEXUS</span><h2>Projectos Completos</h2><p>Gira os dados apresentados nos cartões: projecto, cliente, estado, local e ordem de apresentação.</p></div><button id="new-project-button" class="button button-primary" type="button">+ Novo projecto</button></div>
         <div class="project-manager">
-          <div class="project-list-column"><div class="subheading"><span>PROJECTOS</span><small id="project-list-count">0 registos</small></div><div id="project-list" class="project-list"></div></div>
+          <div class="project-list-column"><div class="subheading"><span>PROJECTOS COMPLETOS</span><small id="project-list-count">0 registos</small></div><div id="project-list" class="project-list"></div></div>
           <div id="project-editor-empty" class="empty-editor"><span class="empty-mark">↗</span><h3>Escolha um projecto</h3><p>Seleccione um registo à esquerda ou crie um novo para começar a editar.</p></div>
           <section id="project-editor" class="project-editor" hidden>
             <div class="editor-heading"><div><span class="eyebrow" id="project-form-label">NOVO PROJECTO</span><h3 id="project-form-title">Dados do projecto</h3></div><button id="delete-project-button" class="button button-danger-quiet" type="button" hidden>Eliminar projecto</button></div>
@@ -115,7 +116,18 @@
               </div>
               <div class="form-footer"><span></span><button class="button button-primary" type="submit">Guardar projecto <span aria-hidden="true">→</span></button></div>
             </form>
-            <section id="project-images-section" class="project-images-section" hidden>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" data-panel="project-gallery" hidden>
+        <div class="view-intro"><span class="eyebrow">04 / IMAGENS DO PORTFÓLIO</span><h2>Galeria de projectos</h2><p>Escolha um projecto para organizar as imagens e as categorias da galeria. A primeira imagem é usada como capa do cartão.</p></div>
+        <div class="project-manager gallery-manager">
+          <div class="project-list-column"><div class="subheading"><span>PROJECTOS</span><small id="gallery-project-list-count">0 registos</small></div><div id="gallery-project-list" class="project-list"></div></div>
+          <div id="gallery-project-empty" class="empty-editor"><span class="empty-mark">↗</span><h3>Escolha um projecto</h3><p>Seleccione um projecto para gerir as imagens da galeria.</p></div>
+          <section id="project-images-section" class="project-editor project-images-panel" hidden>
+            <div class="editor-heading"><div><span class="eyebrow">IMAGENS DO PROJECTO</span><h3 id="gallery-project-title">Projecto</h3></div><button id="edit-project-details-button" class="button button-light" type="button">Editar dados</button></div>
+            <div class="project-images-content">
               <div class="subheading"><span>IMAGENS DO PROJECTO</span><small id="project-images-count">0 imagens</small></div>
               <div id="project-images" class="project-images"></div>
               <form id="add-project-image-form" class="add-image-form">
@@ -125,13 +137,13 @@
                 <label>Categoria<select name="categoryKey"><option value="construcao">Construção Civil</option><option value="interiores">Design de Interiores</option><option value="lighting">Lighting Design</option><option value="3d">Fotorrealismo 3D &amp; V-Ray</option></select></label>
                 <button class="button button-dark" type="submit">Adicionar imagem <span aria-hidden="true">→</span></button>
               </form>
-            </section>
+            </div>
           </section>
         </div>
       </section>
 
       <section class="view" data-panel="construction-hero" hidden>
-        <div class="view-intro"><span class="eyebrow">04 / SECÇÃO DE SERVIÇO</span><h2>Construção Fácil</h2><p>Edite o texto, as ligações e os projectos do carrossel.</p></div>
+        <div class="view-intro"><span class="eyebrow">05 / SECÇÃO DE SERVIÇO</span><h2>Construção Fácil</h2><p>Edite o texto, as ligações e os projectos do carrossel.</p></div>
         <form id="construction-hero-form" class="editor-card">
           <div class="form-grid">
             <label class="field-wide">Linha de apoio<input name="kicker" maxlength="120" required /></label>
@@ -150,7 +162,7 @@
       </section>
 
       <section class="view" data-panel="media" hidden>
-        <div class="view-intro view-intro-row"><div><span class="eyebrow">05 / FICHEIROS</span><h2>Biblioteca de imagens</h2><p>Imagens carregadas no backoffice. Ficheiros usados no site não podem ser apagados.</p></div><label class="button button-primary upload-button">+ Carregar imagem<input id="media-library-upload" type="file" accept="image/jpeg,image/png,image/webp" /></label></div>
+        <div class="view-intro view-intro-row"><div><span class="eyebrow">06 / FICHEIROS</span><h2>Biblioteca de imagens</h2><p>Imagens carregadas no backoffice. Ficheiros usados no site não podem ser apagados.</p></div><label class="button button-primary upload-button">+ Carregar imagem<input id="media-library-upload" type="file" accept="image/jpeg,image/png,image/webp" /></label></div>
         <div id="media-library" class="media-library"></div>
       </section>
     </div>
