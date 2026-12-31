@@ -330,9 +330,6 @@ b {
 }
 
 /* ---------- Footer: hairline spine ---------- */
-#main-footer {
-  border-top: 1px solid currentColor;
-}
 
 #main-footer h3,
 #main-footer h4 {

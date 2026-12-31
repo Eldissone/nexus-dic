@@ -361,7 +361,6 @@
 
 #main-footer {
   padding: clamp(3.5rem, 6vw, 5.5rem) 0 1.5rem;
-  border-top: 5px solid #f0e638;
   background: #161616;
   color: #fff;
 }

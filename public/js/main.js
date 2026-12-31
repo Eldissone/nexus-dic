@@ -754,6 +754,24 @@
     });
   }
 
+  function initHorizontalRibbonWheel() {
+    const track = document.querySelector('.visual-ribbon-track');
+    if (!track) return;
+
+    track.addEventListener('wheel', (event) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+      const lineHeight = 16;
+      const delta = event.deltaY * (event.deltaMode === 1 ? lineHeight : event.deltaMode === 2 ? track.clientWidth : 1);
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      const nextScrollLeft = Math.max(0, Math.min(maxScroll, track.scrollLeft + delta));
+      if (nextScrollLeft === track.scrollLeft) return;
+
+      event.preventDefault();
+      track.scrollLeft = nextScrollLeft;
+    }, { passive: false });
+  }
+
     function initConstructionShowcaseCarousel() {
       const image = document.getElementById('construction-showcase-image');
       const name = document.getElementById('construction-showcase-name');
@@ -836,6 +854,7 @@
       initCadernoPdfModal();
       initAppointmentModal();
       initHeroSearchButtons();
+      initHorizontalRibbonWheel();
       initPortfolioGallery();
       initModalsClose();
       initTelemetryClockAndCursor();
