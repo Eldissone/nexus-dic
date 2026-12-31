@@ -1,11 +1,17 @@
 require('dotenv').config();
 
 const { PrismaClient } = require('@prisma/client');
-const { seedDefaults } = require('../src/infrastructure/database/seed');
+const { seedAdminAccount, seedDefaults } = require('../src/infrastructure/database/seed');
+const { env, validateRuntimeConfig } = require('../src/config/env');
 
 const prisma = new PrismaClient();
 
-seedDefaults(prisma)
+validateRuntimeConfig();
+
+Promise.all([
+  seedDefaults(prisma),
+  seedAdminAccount(prisma, { email: env.adminEmail, password: env.adminPassword })
+])
   .then(() => console.log('Conteúdo inicial carregado.'))
   .catch((error) => {
     console.error('Não foi possível carregar o conteúdo inicial:', error.message);

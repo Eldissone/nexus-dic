@@ -5,7 +5,7 @@ const env = {
   port: Number.parseInt(process.env.PORT || '3000', 10),
   databaseUrl: process.env.DATABASE_URL || '',
   adminEmail: (process.env.ADMIN_EMAIL || '').trim().toLowerCase(),
-  adminPasswordHash: process.env.ADMIN_PASSWORD_HASH || '',
+  adminPassword: process.env.ADMIN_PASSWORD ?? process.env.ADMIN_PASSWORD_HASH ?? '',
   mediaStorage: process.env.MEDIA_STORAGE || 'local',
   uploadDirectory: path.join(__dirname, '..', '..', 'public', 'uploads'),
   s3Bucket: process.env.S3_BUCKET || '',
@@ -19,8 +19,11 @@ const env = {
 
 function validateRuntimeConfig() {
   if (!env.databaseUrl) return;
-  if (!env.adminEmail || !env.adminPasswordHash) {
-    throw new Error('Configure ADMIN_EMAIL e ADMIN_PASSWORD_HASH antes de iniciar o backoffice.');
+  if (!env.adminEmail || !env.adminPassword) {
+    throw new Error('Configure ADMIN_EMAIL e ADMIN_PASSWORD antes de iniciar o backoffice.');
+  }
+  if (env.adminPassword.length < 8) {
+    throw new Error('A palavra-passe de administrador precisa de pelo menos 8 caracteres.');
   }
   if (env.mediaStorage === 's3') {
     const required = ['s3Bucket', 's3AccessKeyId', 's3SecretAccessKey', 's3PublicBaseUrl'];

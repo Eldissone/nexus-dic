@@ -2,9 +2,10 @@ require('dotenv').config();
 
 const { env, validateRuntimeConfig } = require('./src/config/env');
 const { createPrismaClient } = require('./src/infrastructure/database/prisma-client');
-const { seedDefaults } = require('./src/infrastructure/database/seed');
+const { seedAdminAccount, seedDefaults } = require('./src/infrastructure/database/seed');
 const { SiteRepository } = require('./src/infrastructure/database/site-repository');
 const { SessionRepository } = require('./src/infrastructure/database/session-repository');
+const { AdminAccountRepository } = require('./src/infrastructure/database/admin-account-repository');
 const { createImageStorage } = require('./src/infrastructure/storage/image-storage');
 const { SiteService } = require('./src/application/site-service');
 const { AdminSessionService } = require('./src/application/admin-session-service');
@@ -20,13 +21,14 @@ async function start() {
       validateRuntimeConfig();
       await prisma.$connect();
       await seedDefaults(prisma);
+      await seedAdminAccount(prisma, { email: env.adminEmail, password: env.adminPassword });
 
       const siteRepository = new SiteRepository(prisma);
       siteService = new SiteService(siteRepository, createImageStorage());
-      adminSessionService = new AdminSessionService(new SessionRepository(prisma), {
-        email: env.adminEmail,
-        passwordHash: env.adminPasswordHash
-      });
+      adminSessionService = new AdminSessionService(
+        new AdminAccountRepository(prisma),
+        new SessionRepository(prisma)
+      );
       await adminSessionService.cleanup();
       setInterval(() => adminSessionService.cleanup().catch((error) => console.error('Expired session cleanup failed:', error)), 60 * 60 * 1000)
         .unref();

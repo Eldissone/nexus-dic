@@ -7,6 +7,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model AdminAccount {
+  id           String   @id @default("primary")
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("admin_accounts")
+}
+
 model AdminSession {
   tokenHash  String   @id @map("token_hash")
   csrfToken  String   @map("csrf_token")

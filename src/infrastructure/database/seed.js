@@ -1,3 +1,5 @@
+const { hashPassword, verifyPassword } = require('../../domain/admin-auth');
+
 const defaultSections = {
   main_hero: {
     kicker: 'NEXUS DIC · LUBANGO, ANGOLA',
@@ -112,4 +114,16 @@ async function seedDefaults(prisma) {
   }
 }
 
-module.exports = { defaultProjects, defaultSections, seedDefaults };
+async function seedAdminAccount(prisma, { email, password }) {
+  const current = await prisma.adminAccount.findUnique({ where: { id: 'primary' } });
+  const passwordMatches = current ? await verifyPassword(password, current.passwordHash) : false;
+  const passwordHash = passwordMatches ? current.passwordHash : await hashPassword(password);
+
+  return prisma.adminAccount.upsert({
+    where: { id: 'primary' },
+    create: { id: 'primary', email, passwordHash },
+    update: { email, passwordHash }
+  });
+}
+
+module.exports = { defaultProjects, defaultSections, seedAdminAccount, seedDefaults };
